@@ -1,0 +1,319 @@
+{
+  "../forat-sponsors-site/node_modules/vinext/dist/server/app-page-cache-render.js": {
+    "file": "_next/static/app-page-cache-render-Inx4WCpP.js",
+    "name": "app-page-cache-render",
+    "src": "../forat-sponsors-site/node_modules/vinext/dist/server/app-page-cache-render.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_cache-headers-KkB0upDg.js",
+      "_app-page-stream-KrraYP9A.js",
+      "_text-stream-GFnKAtNC.js",
+      "_implicit-tags-Dm9LMwH0.js"
+    ]
+  },
+  "../forat-sponsors-site/node_modules/vinext/dist/server/app-page-cache.js": {
+    "file": "_next/static/app-page-cache-60R7ikse.js",
+    "name": "app-page-cache",
+    "src": "../forat-sponsors-site/node_modules/vinext/dist/server/app-page-cache.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_navigation-runtime-DiyRyq0B.js",
+      "_isr-cache-BtJvHKne.js",
+      "_cache-headers-KkB0upDg.js",
+      "_app-page-cache-finalizer-EFBoddoa.js",
+      "_text-stream-GFnKAtNC.js",
+      "_record-Crmk5sem.js"
+    ]
+  },
+  "../forat-sponsors-site/node_modules/vinext/dist/server/app-prerender-endpoints.js": {
+    "file": "_next/static/app-prerender-endpoints-CTyWv3DZ.js",
+    "name": "app-prerender-endpoints",
+    "src": "../forat-sponsors-site/node_modules/vinext/dist/server/app-prerender-endpoints.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_app-prerender-static-params-C1h_atO6.js",
+      "_root-params-0DVgYa50.js"
+    ]
+  },
+  "../forat-sponsors-site/node_modules/vinext/dist/server/app-route-handler-dispatch.js": {
+    "file": "_next/static/app-route-handler-dispatch-_UQUYttA.js",
+    "name": "app-route-handler-dispatch",
+    "src": "../forat-sponsors-site/node_modules/vinext/dist/server/app-route-handler-dispatch.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-DUnMT5BP.js",
+      "_rsc-BSpiy6he.js",
+      "_framework~index~page~page~page~layout~page~page~page~page~app-page-cache-render~app-page-ca~nfjy95ro-D5xLSxnw.js",
+      "_navigation-runtime-DiyRyq0B.js",
+      "_isr-cache-BtJvHKne.js",
+      "_app-segment-config-Bhi0GBmm.js",
+      "_cache-headers-KkB0upDg.js",
+      "../forat-sponsors-site/node_modules/vinext/dist/server/app-static-generation.js",
+      "_record-Crmk5sem.js",
+      "_root-params-0DVgYa50.js",
+      "_implicit-tags-Dm9LMwH0.js"
+    ],
+    "dynamicImports": [
+      "_cache-headers-KkB0upDg.js"
+    ]
+  },
+  "../forat-sponsors-site/node_modules/vinext/dist/server/app-static-generation.js": {
+    "file": "_next/static/app-static-generation-SNz_5i4M.js",
+    "name": "app-static-generation",
+    "src": "../forat-sponsors-site/node_modules/vinext/dist/server/app-static-generation.js",
+    "isDynamicEntry": true
+  },
+  "_app-page-cache-finalizer-EFBoddoa.js": {
+    "file": "_next/static/app-page-cache-finalizer-EFBoddoa.js",
+    "name": "app-page-cache-finalizer",
+    "imports": [
+      "_isr-cache-BtJvHKne.js",
+      "_cache-headers-KkB0upDg.js",
+      "_text-stream-GFnKAtNC.js",
+      "_record-Crmk5sem.js"
+    ]
+  },
+  "_app-page-stream-KrraYP9A.js": {
+    "file": "_next/static/app-page-stream-KrraYP9A.js",
+    "name": "app-page-stream",
+    "imports": [
+      "_rolldown-runtime-DUnMT5BP.js",
+      "_framework~index~page~page~page~layout~page~page~page~page~app-page-cache-render~app-page-ca~nfjy95ro-D5xLSxnw.js",
+      "_cache-headers-KkB0upDg.js",
+      "_text-stream-GFnKAtNC.js",
+      "_record-Crmk5sem.js",
+      "_implicit-tags-Dm9LMwH0.js"
+    ]
+  },
+  "_app-prerender-static-params-C1h_atO6.js": {
+    "file": "_next/static/app-prerender-static-params-C1h_atO6.js",
+    "name": "app-prerender-static-params",
+    "imports": [
+      "_root-params-0DVgYa50.js"
+    ]
+  },
+  "_app-segment-config-Bhi0GBmm.js": {
+    "file": "_next/static/app-segment-config-Bhi0GBmm.js",
+    "name": "app-segment-config",
+    "imports": [
+      "_rolldown-runtime-DUnMT5BP.js",
+      "_framework~index~page~page~page~layout~page~page~page~page~app-page-cache-render~app-page-ca~nfjy95ro-D5xLSxnw.js",
+      "_isr-cache-BtJvHKne.js",
+      "_cache-headers-KkB0upDg.js",
+      "_record-Crmk5sem.js",
+      "_root-params-0DVgYa50.js",
+      "_implicit-tags-Dm9LMwH0.js"
+    ]
+  },
+  "_cache-headers-KkB0upDg.js": {
+    "file": "_next/static/cache-headers-KkB0upDg.js",
+    "name": "cache-headers",
+    "imports": [
+      "_rolldown-runtime-DUnMT5BP.js",
+      "_framework~index~page~page~page~layout~page~page~page~app-page-cache-render~app-page-cache~a~g77juknf-CQC7Yc_C.js",
+      "_framework~index~page~page~page~layout~page~page~page~page~app-page-cache-render~app-page-ca~nfjy95ro-D5xLSxnw.js",
+      "_record-Crmk5sem.js"
+    ]
+  },
+  "_content-page-BYtgZEbi.js": {
+    "file": "_next/static/content-page-BYtgZEbi.js",
+    "name": "content-page",
+    "imports": [
+      "_rsc-BSpiy6he.js",
+      "_framework~index~page~page~page~layout~page~page~page~app-page-cache-render~app-page-cache~a~g77juknf-CQC7Yc_C.js"
+    ]
+  },
+  "_framework~index-CcC_cKkq.js": {
+    "file": "_next/static/framework~index-CcC_cKkq.js",
+    "name": "framework~index",
+    "imports": [
+      "_rolldown-runtime-DUnMT5BP.js",
+      "_framework~index~page~page~page~page~page~page~page~app-route-handler-dispatch-BAojcyKk.js"
+    ]
+  },
+  "_framework~index~page~page~page~layout~page~page~page~app-page-cache-render~app-page-cache~a~g77juknf-CQC7Yc_C.js": {
+    "file": "_next/static/framework~index~page~page~page~layout~page~page~page~app-page-cache-render~app-page-cache~a~g77juknf-CQC7Yc_C.js",
+    "name": "framework~index~page~page~page~layout~page~page~page~app-page-cache-render~app-page-cache~a~g77juknf",
+    "imports": [
+      "_rolldown-runtime-DUnMT5BP.js",
+      "_framework~index~page~page~page~layout~page~page~page~page~app-page-cache-render~app-page-ca~nfjy95ro-D5xLSxnw.js"
+    ]
+  },
+  "_framework~index~page~page~page~layout~page~page~page~page~app-page-cache-render~app-page-ca~nfjy95ro-D5xLSxnw.js": {
+    "file": "_next/static/framework~index~page~page~page~layout~page~page~page~page~app-page-cache-render~app-page-ca~nfjy95ro-D5xLSxnw.js",
+    "name": "framework~index~page~page~page~layout~page~page~page~page~app-page-cache-render~app-page-ca~nfjy95ro",
+    "imports": [
+      "_rolldown-runtime-DUnMT5BP.js"
+    ]
+  },
+  "_framework~index~page~page~page~page~page~page~page~app-route-handler-dispatch-BAojcyKk.js": {
+    "file": "_next/static/framework~index~page~page~page~page~page~page~page~app-route-handler-dispatch-BAojcyKk.js",
+    "name": "framework~index~page~page~page~page~page~page~page~app-route-handler-dispatch",
+    "imports": [
+      "_rolldown-runtime-DUnMT5BP.js",
+      "_framework~index~page~page~page~layout~page~page~page~page~app-page-cache-render~app-page-ca~nfjy95ro-D5xLSxnw.js"
+    ]
+  },
+  "_implicit-tags-Dm9LMwH0.js": {
+    "file": "_next/static/implicit-tags-Dm9LMwH0.js",
+    "name": "implicit-tags",
+    "imports": [
+      "_cache-headers-KkB0upDg.js"
+    ]
+  },
+  "_isr-cache-BtJvHKne.js": {
+    "file": "_next/static/isr-cache-BtJvHKne.js",
+    "name": "isr-cache",
+    "imports": [
+      "_cache-headers-KkB0upDg.js"
+    ]
+  },
+  "_navigation-runtime-DiyRyq0B.js": {
+    "file": "_next/static/navigation-runtime-DiyRyq0B.js",
+    "name": "navigation-runtime",
+    "imports": [
+      "_cache-headers-KkB0upDg.js"
+    ]
+  },
+  "_record-Crmk5sem.js": {
+    "file": "_next/static/record-Crmk5sem.js",
+    "name": "record"
+  },
+  "_rolldown-runtime-DUnMT5BP.js": {
+    "file": "_next/static/rolldown-runtime-DUnMT5BP.js",
+    "name": "rolldown-runtime"
+  },
+  "_root-params-0DVgYa50.js": {
+    "file": "_next/static/root-params-0DVgYa50.js",
+    "name": "root-params",
+    "imports": [
+      "_record-Crmk5sem.js"
+    ]
+  },
+  "_rsc-BSpiy6he.js": {
+    "file": "_next/static/rsc-BSpiy6he.js",
+    "name": "rsc",
+    "imports": [
+      "_rolldown-runtime-DUnMT5BP.js",
+      "_framework~index~page~page~page~page~page~page~page~app-route-handler-dispatch-BAojcyKk.js"
+    ]
+  },
+  "_text-stream-GFnKAtNC.js": {
+    "file": "_next/static/text-stream-GFnKAtNC.js",
+    "name": "text-stream",
+    "imports": [
+      "_cache-headers-KkB0upDg.js",
+      "_record-Crmk5sem.js"
+    ]
+  },
+  "app/associacio/page.tsx": {
+    "file": "_next/static/page-D3gAa-xq.js",
+    "name": "page",
+    "src": "app/associacio/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_content-page-BYtgZEbi.js",
+      "_framework~index~page~page~page~layout~page~page~page~app-page-cache-render~app-page-cache~a~g77juknf-CQC7Yc_C.js"
+    ]
+  },
+  "app/collabora/page.tsx": {
+    "file": "_next/static/page-KlJbuqpL.js",
+    "name": "page",
+    "src": "app/collabora/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_content-page-BYtgZEbi.js",
+      "_framework~index~page~page~page~layout~page~page~page~app-page-cache-render~app-page-cache~a~g77juknf-CQC7Yc_C.js"
+    ]
+  },
+  "app/documentacio/page.tsx": {
+    "file": "_next/static/page-cjGqjjcY.js",
+    "name": "page",
+    "src": "app/documentacio/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_content-page-BYtgZEbi.js",
+      "_framework~index~page~page~page~layout~page~page~page~app-page-cache-render~app-page-cache~a~g77juknf-CQC7Yc_C.js"
+    ]
+  },
+  "app/page.tsx": {
+    "file": "_next/static/page-CxMZhSXq.js",
+    "name": "page",
+    "src": "app/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rsc-BSpiy6he.js"
+    ]
+  },
+  "app/projectes/midas/page.tsx": {
+    "file": "_next/static/page-VjZvgxQs.js",
+    "name": "page",
+    "src": "app/projectes/midas/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_content-page-BYtgZEbi.js",
+      "_framework~index~page~page~page~layout~page~page~page~app-page-cache-render~app-page-cache~a~g77juknf-CQC7Yc_C.js"
+    ]
+  },
+  "app/projectes/page.tsx": {
+    "file": "_next/static/page-CbTCnU9K.js",
+    "name": "page",
+    "src": "app/projectes/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_content-page-BYtgZEbi.js",
+      "_framework~index~page~page~page~layout~page~page~page~app-page-cache-render~app-page-cache~a~g77juknf-CQC7Yc_C.js"
+    ]
+  },
+  "app/projectes/spira/page.tsx": {
+    "file": "_next/static/page-CTsuQeVJ.js",
+    "name": "page",
+    "src": "app/projectes/spira/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_content-page-BYtgZEbi.js",
+      "_framework~index~page~page~page~layout~page~page~page~app-page-cache-render~app-page-cache~a~g77juknf-CQC7Yc_C.js"
+    ]
+  },
+  "virtual:cloudflare/worker-entry": {
+    "file": "index.js",
+    "name": "index",
+    "src": "virtual:cloudflare/worker-entry",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-DUnMT5BP.js",
+      "_rsc-BSpiy6he.js",
+      "_framework~index-CcC_cKkq.js",
+      "_framework~index~page~page~page~layout~page~page~page~app-page-cache-render~app-page-cache~a~g77juknf-CQC7Yc_C.js",
+      "_framework~index~page~page~page~layout~page~page~page~page~app-page-cache-render~app-page-ca~nfjy95ro-D5xLSxnw.js",
+      "_isr-cache-BtJvHKne.js",
+      "_app-segment-config-Bhi0GBmm.js",
+      "_cache-headers-KkB0upDg.js",
+      "_app-page-cache-finalizer-EFBoddoa.js",
+      "_app-page-stream-KrraYP9A.js",
+      "_text-stream-GFnKAtNC.js",
+      "_app-prerender-static-params-C1h_atO6.js",
+      "_record-Crmk5sem.js",
+      "_root-params-0DVgYa50.js",
+      "_implicit-tags-Dm9LMwH0.js"
+    ],
+    "dynamicImports": [
+      "../forat-sponsors-site/node_modules/vinext/dist/server/app-prerender-endpoints.js",
+      "../forat-sponsors-site/node_modules/vinext/dist/server/app-static-generation.js",
+      "../forat-sponsors-site/node_modules/vinext/dist/server/app-page-cache.js",
+      "../forat-sponsors-site/node_modules/vinext/dist/server/app-page-cache-render.js",
+      "../forat-sponsors-site/node_modules/vinext/dist/server/app-route-handler-dispatch.js",
+      "app/page.tsx",
+      "virtual:cloudflare/worker-entry",
+      "app/associacio/page.tsx",
+      "app/collabora/page.tsx",
+      "app/documentacio/page.tsx",
+      "app/projectes/page.tsx",
+      "app/projectes/midas/page.tsx",
+      "app/projectes/spira/page.tsx"
+    ],
+    "css": [
+      "_next/static/css/index.DBby4WMI.css"
+    ]
+  }
+}

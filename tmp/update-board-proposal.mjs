@@ -1,0 +1,61 @@
+import fs from 'node:fs';
+const root='C:/Users/marti/Documents/ChatGPT/forat-engineering/forat-sponsors-site/';
+function edit(file, pairs) { let text=fs.readFileSync(root+file,'utf8'); for (const [from,to] of pairs) { if(!text.includes(from)) throw new Error(file+': missing '+from); text=text.replace(from,to); } fs.writeFileSync(root+file,text); }
+edit('app/page.tsx',[
+['<span className="eyebrow">2026 · SPIRA.</span><h2>Aquest any, investiguem què viatja a l’aire</h2><p>Amb SPIRA. hem construït un sistema que recull mostres d’aire a diferents altures per estudiar-ne els bacteris i els fongs. La missió connecta el que fem al taller amb una pregunta de recerca sobre el medi ambient i la salut.</p></div><a className="text-link" href="/projectes/spira">Coneix SPIRA. →</a>', '<span className="eyebrow">EL REPTE D’AQUEST ANY</span><h2>Una placa per a moltes missions</h2><p>Volem reunir en una sola placa l’electrònica que necessita un CanSat i fer-la reutilitzable entre missions. L’objectiu és reduir el cost i la feina de preparar cada experiment, i facilitar que altres equips també puguin fer servir aquesta tecnologia.</p></div><a className="text-link" href="/projectes#cansat">Què volem desenvolupar →</a>'],
+['<img src="/photos/electronics.webp" alt="Placa electrònica Forat amb els components i connexions integrats" loading="lazy" width="1200" height="900"/>','<img src="/photos/engineering/base-modular-frontal.jpg" alt="Representació del concepte de placa reutilitzable que volem desenvolupar" loading="lazy" width="1200" height="900"/>'],
+['LA FEINA QUE CONTINUA','EL PROJECTE QUE VOLEM FER'],
+['Una base per a noves idees','Aprofitar el que hem après'],
+['Hem après que canviar de missió no ha de voler dir començar de zero. La nostra base reutilitzable permet preparar un experiment nou aprofitant la feina dels equips anteriors.','Les missions anteriors ens han donat experiència per plantejar aquest pas: una placa que integri els sistemes comuns del CanSat i que puguem conservar quan canviï l’experiment. Ara volem convertir aquesta idea en una eina que també sigui útil a altres equips.'],
+['<span>Placa pròpia</span><span>Disseny reutilitzable</span>','<span>Projecte per desenvolupar</span><span>Objectiu: reutilitzar</span>'],
+['Què ens permet aprofitar?','Què volem fer més accessible?'],
+['Conservem la part que fa funcionar el dispositiu i hi adaptem l’experiment. Així podem dedicar més temps a la pregunta que volem investigar i a les proves.','Volem que preparar un CanSat requereixi menys despesa i menys feina repetida. Amb una base comuna, cada equip podria dedicar més recursos a l’experiment que vol fer.'],
+['Com donem continuïtat als projectes →','Coneix la proposta →'],
+['<div className="project-rows"><a href="/projectes/midas">','<div className="project-rows"><a href="/projectes/spira"><span className="row-category">SPIRA. · 2026</span><div><h3>Investigar l’aire que respirem</h3><p>La missió de mostreig d’aire amb què hem guanyat CanSat Catalunya.</p></div><ArrowUpRight size={20}/></a><a href="/projectes/midas">'],
+['Ajudeu-nos a fer possible la pròxima missió','Ajudeu-nos a desenvolupar la placa'],
+['El vostre suport es converteix en materials, proves i temps per aprendre amb professionals.','Busquem suport per dissenyar-la, fabricar els prototips i posar-los a prova.'],
+['Inscripcions a competicions','Fabricació de prototips'],
+['Desplaçaments de l’equip','Proves de funcionament'],
+['Una peça fabricada, una prova de laboratori o unes hores d’assessorament poden fer avançar el projecte. Parlem de com hi podeu participar.','L’experiència en disseny electrònic, la fabricació i les proves ens poden ajudar a fer realitat aquesta placa. Parlem de com hi podeu participar.']
+]);
+let project=fs.readFileSync(root+'app/projectes/page.tsx','utf8');
+project=project.replace('De les primeres mostres d’aire a SPIRA.: les preguntes, les missions i els resultats de Forat Engineering.','El projecte de placa reutilitzable que volem desenvolupar i les missions que ens han portat fins aquí: SPIRA., MIDAS i Cosmic Research.');
+project=project.replace('title="Cada missió comença amb una pregunta"','title="El que hem après, al servei de noves missions"');
+project=project.replace('Què hi ha a l’aire que respirem? Què ens diu la vegetació sobre l’estat del terreny? Construïm petits satèl·lits experimentals per investigar aquestes preguntes i aprenem de cada prova, a terra i en vol.','Després de construir i llançar els nostres experiments, volem fer més fàcil preparar els següents. El repte d’aquest any és desenvolupar una placa reutilitzable per a CanSat, amb la mirada posada també en els equips que podrien aprofitar-la.');
+project=project.replace('[["spira","SPIRA. · 2026"],["midas","MIDAS · 2024 i 2025"],["cansat","Una base per continuar"]','[["cansat","El projecte d’aquest any"],["spira","SPIRA. · 2026"],["midas","MIDAS · 2024 i 2025"]');
+project=project.replace('EL PROJECTE DE 2026','SPIRA. · CANSAT 2026').replace('Aquest any hem construït un dispositiu que recull mostres d’aire a diferents altures. Volem estudiar els microorganismes que hi viatgen i observar com responen als antibiòtics i als antifúngics.','Amb SPIRA. vam construir un dispositiu per recollir mostres d’aire a diferents altures i estudiar-ne els microorganismes al laboratori.');
+const section=project.match(/<section id="cansat">[\s\S]*?<\/section>/);
+if(!section) throw new Error('Missing cansat section');
+project=project.replace(section[0]+'\n','');
+const proposal='<section id="cansat"><p className="eyebrow">EL REPTE D’AQUEST ANY · PROJECTE PER DESENVOLUPAR</p><h2>Una placa per a moltes missions</h2><p>En cada CanSat hi ha una part de la feina que es repeteix: alimentar el dispositiu, controlar-lo, guardar les dades i comunicar-lo amb terra. Volem integrar aquests sistemes en una sola placa, pensada des del principi per tornar-la a utilitzar.</p><p>La idea és poder canviar l’experiment i conservar aquesta base. Això hauria de reduir la despesa en components i el temps que dediquem a refer i connectar sistemes que ja hem utilitzat en altres missions.</p><p>Volem que aquesta tecnologia també pugui servir a altres estudiants i equips. Si preparar la part comuna d’un CanSat és més assequible, més persones podran dedicar els seus recursos a allò que volen investigar.</p><figure className="editorial-photo board-photo"><img src="/photos/engineering/base-modular-frontal.jpg" alt="Representació del concepte de placa reutilitzable proposada" width="1200" height="900" loading="lazy"/><figcaption>Representació de la proposta de placa que volem desenvolupar.</figcaption></figure><div id="arquitectura" className="compact-grid"><div><h3>Una base que es pugui conservar</h3><p>Volem reunir-hi els sistemes comuns de funcionament, comunicació i registre de dades del CanSat.</p></div><div><h3>Un experiment que es pugui canviar</h3><p>Cada equip hi podria adaptar la seva missió sense haver de reconstruir tota l’electrònica.</p></div></div><h3>De la proposta a una placa provada</h3><p>La placa encara s’ha de desenvolupar. El repte és fer el disseny, fabricar els prototips i comprovar-ne el funcionament. Busquem col·laboradors que ens ajudin a recórrer aquest camí amb experiència, materials i suport per a les proves.</p><a className="text-link" href="/collabora">Ajuda’ns a fer-la realitat →</a></section>\n';
+project=project.replace('<section id="spira">',proposal+'<section id="spira">');
+fs.writeFileSync(root+'app/projectes/page.tsx',project);
+edit('app/projectes/midas/page.tsx',[
+['Amb MIDAS MK3 també vam fer un pas en la manera de construir els projectes: separar la part que fa funcionar el dispositiu de la que conté l’experiment. Així, una nova missió pot aprofitar la base de l’anterior.','Amb MIDAS MK3 vam explorar una estructura que separava la part de funcionament de la que contenia l’experiment. Aquella experiència ens ha ajudat a plantejar el repte actual: desenvolupar una placa que integri l’electrònica comuna del CanSat i es pugui reutilitzar entre missions.'],
+['["modular","Aprofitar la feina feta"]','["modular","El precedent de la nova placa"]'],
+['<h2>Canviar l’experiment sense començar de zero</h2>','<h2>Una experiència per al projecte que volem fer ara</h2>']
+]);
+edit('app/projectes/spira/page.tsx',[
+['Amb SPIRA., el nostre projecte de 2026, hem construït','Amb SPIRA., la nostra missió CanSat de 2026, vam construir'],
+['El projecte recull també l’experiència de les missions anteriors i el suport dels qui ens han acompanyat en les proves, la fabricació i la recerca.','El projecte recull també l’experiència de les missions anteriors i el suport dels qui ens han acompanyat en les proves, la fabricació i la recerca. Ara volem aprofitar aquest aprenentatge per desenvolupar una placa reutilitzable que faciliti preparar noves missions.'],
+['<a className="text-link" href="/associacio">Coneix Forat Engineering →</a>','<a className="text-link" href="/projectes#cansat">El projecte que volem fer ara →</a>']
+]);
+edit('app/associacio/page.tsx',[
+['Per això cuidem tant els projectes com la continuïtat de l’associació. El suport de les empreses i les entitats ens ajuda a mantenir aquesta oportunitat oberta.','Aquest any volem fer un pas en aquesta direcció: desenvolupar una placa que integri els sistemes d’un CanSat i es pugui reutilitzar. Busquem reduir el cost de preparar cada missió i facilitar que altres equips també hi tinguin accés. El suport d’empreses i entitats ens pot ajudar a convertir aquesta proposta en una eina útil.']
+]);
+edit('app/collabora/page.tsx',[
+['title="Ajudeu-nos a fer possible la pròxima missió"','title="Ajudeu-nos a fer realitat una placa reutilitzable"'],
+['Darrere de cada llançament hi ha materials, moltes proves i persones que ens donen un cop de mà. Col·laborar amb Forat Engineering és ajudar estudiants d’un institut públic a convertir una pregunta en un experiment que puguin construir i posar a prova.','Aquest any volem desenvolupar una placa que integri els sistemes comuns d’un CanSat i es pugui reutilitzar entre missions. Busquem suport per dissenyar-la, fabricar-la i provar-la, amb l’objectiu de reduir costos i facilitar que més equips puguin fer els seus experiments.'],
+['Per cobrir materials, fabricació, inscripcions, desplaçaments i participació en competicions.','Per comprar els components, fabricar els prototips de la placa i cobrir les proves de funcionament.'],
+['Components, fabricació de peces, impressió 3D, eines, transport o material de laboratori.','Components electrònics, fabricació i muntatge de plaques, eines i accés a equipament de laboratori.'],
+['Mentoria, revisions de disseny, xerrades, visites tècniques i connexió amb professionals.','Assessorament en disseny electrònic, revisió dels prototips i suport per preparar i interpretar les proves.'],
+['La presentació completa de l’associació, el projecte i la proposta per a empreses.','Una presentació de l’associació i les formes de suport. La proposta actual de placa reutilitzable s’explica a la pàgina de projectes.']
+]);
+edit('app/documentacio/page.tsx',[
+['El dossier de patrocini presenta l’associació i les formes de suport. Per consultar els detalls tècnics i les novetats de SPIRA., acompanya’l amb l’informe de 2026 i la pàgina del projecte.','El dossier de patrocini presenta l’associació i les formes de suport. Els informes recullen les missions anteriors; la placa reutilitzable és el projecte que volem desenvolupar ara. Consulta la proposta actual a la pàgina de projectes.'],
+['<section id="dossier"><h2>Dossier per a possibles col·laboradors</h2>','<section id="dossier"><h2>Dossier per a possibles col·laboradors</h2>'],
+['<a className="button" href="/documents/dossier-patrocini-forat-2026.docx" download>Dossier de patrocini · Word ↓</a>','<a className="button" href="/documents/dossier-patrocini-forat-2026.docx" download>Dossier de patrocini · Word ↓</a><a className="text-link" href="/projectes#cansat">La proposta de placa reutilitzable →</a>']
+]);
+edit('app/layout.tsx',[
+['Construïm petits satèl·lits per investigar el nostre entorn. Coneix l’equip del Forat del Vent, les missions i els reconeixements de 2026.','Coneix les missions de Forat Engineering i el repte d’aquest any: desenvolupar una placa reutilitzable que faci els CanSats més accessibles.']
+]);

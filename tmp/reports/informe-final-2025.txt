@@ -1,0 +1,720 @@
+
+--- PAGE 1 ---
+MIDAS MK3 2025 - Forat Engineering
+Bernat Zamel, Marc Lozano, Guillem Armengol,
+Arnau Muntal, Zayneb Bachrouri, Eric Avil´ es.
+30 de mar¸ c 2025
+1. Presentaci´ o de l’equip
+1.1. Qui som?
+Som un grup d’estudiants de primer curs del Batxi-
+llerat Internacional. El nostre equip est` a integrat
+per membres amb interessos acad` emics diversos, que
+abasten des de l’` ambit tecnol` ogic fins al camp de
+la biologia. Aquesta varietat de perfils ens permet
+complementar-nos m´ utuament, tant pel que fa als co-
+neixements com a les habilitats, fet que afavoreix una
+organitzaci´ o eficient i un enfocament interdisciplinari
+en el desenvolupament del nostre projecte.
+1.2. Tasques de l’equip
+El primer dia de treball, ens vam organitzar en
+grups en funci´ o dels interessos i de les capacitats indi-
+viduals de cada membre, amb l’objectiu d’optimitzar
+el desenvolupament del projecte. Inicialment, es va
+assignar la tasca de concebre i desenvolupar la mis-
+si´ o secund` aria als seg¨ uents membres de l’equip: Gui-
+llem Armengol, Albert Brau, Zayneb Bachrouri, Ai-
+mar Pajar´ on, Andreu Gil i Daniel Serrano. Tot se-
+guit, es va determinar que l’equip encarregat de la
+programaci´ o estaria format per Alba Soria, Bernat
+Zamel, Biel Tal´ on i Marc Villamor. Del disseny tridi-
+mensional, una de les parts clau del projecte gr` acies
+al seu enfocament modular (vegeu p` agina 4), se’n va
+encarregar Marc Lozano. Eric Avil´ es va programar el
+software d’an` alisis que hem utilitzat per analitzar les
+imatges de la missi´ o secund` aria, i el paracaigudes ha
+estat realitzat per Arnau Muntal D’altra banda, totes
+les tasques relacionades amb l’antena van ser assumi-
+des per Bernat Zamel, que tamb´ e va liderar l’` area
+corresponent a la placa PCB.
+Finalment, per a les tasques de difusi´ o del projecte
+a trav´ es de diferents canals de comunicaci´ o, es van
+presentar com a responsables Carmen Ripol, Zayneb
+Bachrouri i Daniel Serrano.
+1
+
+--- PAGE 2 ---
+2. Missi´ o Secund` aria
+MIDAS MK3 gr` acies al seu disseny modular ha perm` es el disseny de diversitat de missions secund` aries
+simult` aniament. Finalment, per` o, hem escollit la m´ es interessant de les desenvolupades per l’enlairament.
+Cadascun d’aquests es podria acoblar i desacoblar com m´ es endavant s’especifica a l’apartat del disseny, de
+manera que en cas d’haver de canviar de missi´ o no caldria redissenyar tot el CanSat sin´ o nom´ es el m` odul de
+missi´ o secund` aria.
+2.1. M` odul de missi´ o secund` aria: an` alisi del terreny per a riscos ambientals
+2.1.1. Visi´ o general de la missi´ o
+Se centra a capturar imatges d’alta resoluci´ o del
+terreny per fer un estudi topogr` afic en qu` e pu-
+guem identificar diversos riscos mediambientals com
+ara regions propenses a incendis forestals i aridesa.
+L’objectiu principal de la missi´ o secund` aria ´ es ana-
+litzar les dades recollides per proposar solucions que
+mitiguen els riscos ambientals i millorin les estrat` egies
+de gesti´ o territorial.
+2.1.2. Objectius
+Aquest m` odul de missi´ o secund` aria est` a dissenyat
+per encabir una c` amera a partir de la qual podrem
+analitzar el terreny assolint els seg¨ uents objectius:
+1. Captura d’imatges del terreny: Enregistra-
+ment d’imatges d’alta definici´ o durant el des-
+cens per a una an` alisi detallada de les carac-
+ter´ ıstiques superficials.
+2. Avaluaci´ o d’indicis de sequera: Amb ajuda
+d’una IA es compararan les imatges obtingu-
+des amb les d’altres anys per tal de determinar
+el nivell de sequera a la zona, analitzant tant
+l’estat del terreny. Tamb´ e es treballar` a amb el
+VARI (un ´ ındex vegetatiu) per avaluar l’estr` es
+de la vegetaci´ o de la zona i comparar-ho amb
+els resultats obtinguts.
+3. Detecci´ o de riscos d’incendi: Avaluaci´ o de
+la sequedat de la vegetaci´ o a trav´ es de l’´ ındex
+VARI, la seva densitat i altres factors com la
+humitat o la quantitat de combustible disponi-
+ble.
+4. Detecci´ o de riscos de desertificaci´ o: Detec-
+ci´ o d’` arees amb vegetaci´ o escassa i exposici´ o del
+sol que indiquen condicions ` arides.
+2.1.3. Materials
+1. Equip d’imatge:
+a) Una c` amera RunCam Split 4 v2
+2.1.4. Metodologia
+1. Operacions d’imatge:
+La c` amera RGB integrada captura imatges
+de manera continuada durant el descens.
+2. Recollida de dades:
+Es recullen imatges geolocalitzades (ma-
+nualment) juntament amb m` etriques am-
+bientals.
+Els sensors sincronitzats al m` odul princi-
+pal proporcionen un conjunt complet de
+dades per a una an` alisi precisa.
+3. An` alisi posterior a la missi´ o:
+Es fa una an` alisi estad´ ıstica de la quanti-
+tat de verd i el seu to comparant els valors
+RGB amb els de fotos satel ·lit` aries ante-
+riors, per identificar possibles patrons.
+Com a part del tractament de dades, amb
+ajuda del programa d’an` alisi , s’elabora
+una gr` afica fent servir l’´ ındex VARI per
+determinar la pres` encia i l’estat de la ve-
+getaci´ o a la zona amb els mesuraments de
+la llum reflectida pel terreny.
+Amb l’ajuda del programa que hem creat
+farem l’an` alisi de les imatges amb tal
+de categoritzar el terreny estudiat, trobar
+possibles indicis de sequera, i ajudar-nos a
+extreure conclusions m´ es precises sobre els
+riscos mediambientals.
+2
+
+--- PAGE 3 ---
+2.1.5. Impacte a gran escala
+La implementaci´ o d’aquesta tecnologia a gran esca-
+la permetria fer an` alisis amb gran precisi´ o i efic` acia,
+de manera que zones amb alts riscos podrien ser estu-
+diades amb facilitat prevenint aix´ ı possibles riscos. A
+m´ es, la implementaci´ o d’altres petites millores com
+ara c` ameres d’infraroig o b´ e una c` amera 360° o di-
+verses que permetessin una millor an` alisi del desni-
+vell permetria una an` alisi en major profunditat i de
+gran diversitat d’altres riscos mediambientals. Tamb´ e
+a partir de les diferents imatges d’un v´ ıdeo del des-
+cens i altres dades es podria arribar a crear un SIG
+(sistema d’informaci´ o geogr` afica), que ´ es una mena
+de mapa que relaciona tota mena de dades, en aquest
+cas serien segurament sobre riscos ambientals amb
+una zona geogr` afica espec´ ıfica.
+2.1.6. Execusi´ o de la missi´ o secund` aria
+Finalment, hem decidit que amb el nostre CanSat
+s’enlair´ es el primer m` odul. Aix´ ı doncs, hem dut a ter-
+me una an` alisi topogr` afica de la zona i dels possibles
+riscos mediambientals d’aquesta. Per dur-ho a terme,
+hem hagut d’implementar una c` amera que grava tot
+el que passa durant el descens de manera que podem
+obtenir les imatges de major resoluci´ o i amb detalls
+m´ es significatius.
+2.1.7. Estudis previs
+Per tal de garantir la fiabilitat i poder extreure m´ es
+conclusions en l’an` alisi de les dades recollides durant
+l’enlairament, hem fet estudis sobre les dades meteo-
+rol` ogiques de la zona en l’` epoca de l’any i una an` alisi
+d’una zona propera a la del desplegament del CanSat
+de manera que tenim certa refer` encia respecte dels
+riscos i les condicions que haur´ ıem de trobar. Aques-
+ta imatge n’´ es un exemple:
+Figura 1: An` alisis del VARI del terreny el 23 de febrer
+de 2020
+2.1.8. Tractament de dades
+El dia de l’enlairament escollirem la millor o algu-
+nes de les millors imatges segons la resoluci´ o que hagi
+pogut gravar la nostra c` amera. Aquesta s’analitzar` a
+amb ajuda del programa que hem desenvolupat i fi-
+nalment fent ´ us tamb´ e de les dades d’humitat, tem-
+peratura i pressi´ o, intentarem fer la millor estimaci´ o
+possible dels seg¨ uents riscos ambientals:
+Risc d’incendis: Per calcular-lo farem ´ us de
+l’´ ındex FWI, utilitzat mundialment per advertir
+riscos d’incendis.
+FWI (Fire Weather Index): Aquest ´ ındex
+fa una estimaci´ o de gran precisi´ o sobre el risc
+d’incendi d’una zona. Per a fer-ho uneix diver-
+sos altres ´ ındexs que tracten par` ametres am-
+bientals com la humitat, la temperatura, la
+quantitat de combustible disponible i el vent.
+Fa ´ us de diversitat de f´ ormules, totes elles es-
+pecificades en el seg¨ uent document FWI (Van
+Wagner, C.E. & Pickett, T.L. (1985)).
+En el nostre context, per a calcular-lo, hem ha-
+gut de fer certes adaptacions a aquest ´ ındex a
+causa de la manca de certes dades. Aix´ ı doncs, el
+seu c` alcul ser` a menys prec´ ıs, per` o mantindr` a en-
+cara gran fiabilitat. De qualsevol manera, aix` o
+no hauria de veure’s reflectit en aplicacions a
+gran escala en qu` e l’obtenci´ o de dades ´ es m´ es
+assequible.
+Risc de desertificaci´ o:Aquest el calcularem
+a partir de la quantitat de zones ` arides i una
+an` alisi qualitativa de cadascuna d’aquestes, a
+m´ es, farem contrastos respecte de les imatges
+d’anys anteriors per tal de detectar possibles
+augments de la desertificaci´ o.
+Avaluaci´ o d’indicis de sequera:Per trobar
+indicis de sequera ´ es essencial tenir en compte
+les imatges d’anys anteriors i les dades meteo-
+rol` ogiques de la zona en altres ` epoques. Per aix` o
+mitjan¸ cant el contrast de les imatges obtingudes
+i l’´ ındex VARI respecte de les d’anys anteriors
+podem afirmar si existeixen tend` encies cap a la
+sequera o indicis d’aquesta.
+2.2. Programa d’an` alisi
+Durant la jornada de llan¸ cament del projecte Can-
+Sat, el coet encarregat de desplegar els sat` el·lits no es
+3
+
+--- PAGE 4 ---
+va obrir correctament, fet que va impedir la separa-
+ci´ o i posterior caiguda dels dispositius, incl` os el nos-
+tre. Aquesta incid` encia t` ecnica va afectar directament
+la nostra missi´ o secund` aria, que requeria la captura
+d’imatges a` eries mitjan¸ cant una c` amera embarcada.
+At` es que no es va poder obtenir cap fotografia real
+durant el vol, hem optat per utilitzar imatges extre-
+tes de la plataforma Google Earth per tal de simular
+el proc´ es d’an` alisi i poder, aix´ ı, dur a terme l’objectiu
+plantejat de manera alternativa i viable.
+En el context del projecte CanSat, hem desenvolu-
+pat una eina digital pr` opia amb la finalitat d’analitzar
+les imatges a` eries captades durant el vol i extreu-
+re’n informaci´ o rellevant sobre el territori sobrevo-
+lat. Aquesta eina, programada en llenguatge Python
+i executada mitjan¸ cant l’entorn Google Colab, s’ha
+concebut per calcular autom` aticament el percentat-
+ge de cobertura vegetal d’una imatge i determinar
+l’´ ındex VARI (Visible Atmospherically Resistant In-
+dex). Aquest indicador, que empra combinacions es-
+pec´ ıfiques dels canals visibles de llum per detectar
+la verdor, resulta especialment ´ util en escenaris on
+´ ındexs com l’NDVI (Normalized Difference Vegeta-
+tion Index) no s´ on aplicables degut a la manca de
+dades en l’infraroig.
+Per tal de dur a terme aquest proc´ es, hem utilitzat
+biblioteques especialitzades com opencv i scikit-image
+per al tractament i segmentaci´ o d’imatges, numpy
+per al c` alcul de matrius, matplotlib i plotly per a
+la visualitzaci´ o de resultats, aix´ ı com rawpy, raste-
+rio i colour-science per gestionar formats complexos
+i espectres crom` atics. Aquest conjunt d’eines ens ha
+perm` es automatitzar el flux d’an` alisi: el programa lle-
+geix la imatge, detecta els p´ ıxels associats a vegetaci´ o,
+calcula el valor VARI per cada punt i genera dife-
+rents representacions visuals, incloent-hi una modu-
+laci´ o tridimensional que il·lustra amb detall la distri-
+buci´ o dels valors sobre la superf´ ıcie captada.
+La implementaci´ o d’aquesta tecnologia dins el pro-
+jecte CanSat representa un aven¸ c significatiu i inno-
+vador, ja que possibilita l’aplicaci´ o real de t` ecniques
+de visi´ o per computador en un entorn experimen-
+tal. A m´ es, afavoreix la integraci´ o de coneixements
+interdisciplinaris —com la programaci´ o, la f´ ısica,
+la tecnologia i la ci` encia de dades— i fomenta el
+treball col ·laboratiu mitjan¸ cant plataformes com-
+partides com Google Colab. Tamb´ e cal destacar-
+ne l’efici` encia i la sostenibilitat, ja que prescindeix
+d’equipaments costosos i es fonamenta en recursos de
+codi obert.
+Pel que fa a la seva aplicaci´ o en el marc del projec-
+te, aquest sistema d’an` alisi d’imatges ens ha perm` es
+obtenir dades ambientals amb un alt grau de precisi´ o,
+especialment valuoses en la fase cient´ ıfica del CanSat.
+Gr` acies a aquesta eina, hem pogut identificar amb
+exactitud les zones amb major cobertura vegetal i la
+salut d’aquesta.
+4
+
+--- PAGE 5 ---
+3. Disseny 3D
+3.1. Introducci´ o
+Per tal de garantir l’efici` encia estructural i funcio-
+nal del nostre CanSat, hem optat per un disseny
+modular 3D , compost per tres peces principals: el
+m` odul de navegaci´ o, la tapa superior i el m` odul
+de missi´ o secund` aria. Aquest enfocament ens ha
+perm` es treballar amb precisi´ o, flexibilitat i optimitza-
+ci´ o espacial, a la vegada que compl´ ıem els requisits del
+concurs CanSat.
+3.2. Funcionament del disseny
+El sistema s’ha concebut per funcionar mitjan¸ cant
+un encaix mec` anic intu¨ ıtiu i segur:
+El m` odul de navegaci´ ocont´ e l’electr` onica
+principal, sensors, bateries i sistemes de comu-
+nicaci´ o. T´ e una estructura cil´ ındrica amb m´ ulti-
+ples obertures de ventilaci´ o i espais interns dis-
+senyats espec´ ıficament per als components.
+Figura 2: Disseny del m` odul de navegaci´ o del MIDAS
+MK3.
+La tapa superior , amb forma semicil´ ındrica,
+s’uneix al m` odul de navegaci´ o mitjan¸ canttres
+cargols amb inserts met` al·lics, assegurant
+una fixaci´ o robusta per` o f` acilment desmunta-
+ble.
+Figura 3: Disseny de la tapa del MIDAS MK3.
+Finalment, el m` odul de missi´ o secund` aria
+llisca a trav´ es de dues guies laterals situa-
+des a la base, de manera que completa el vo-
+lum cil´ ındric del CanSat i permet una integraci´ o
+r` apida i precisa.
+Figura 4: Disseny del m` odul de missi´ o secund` aria del
+MIDAS MK3.
+Aquesta configuraci´ o assegura una distribuci´ o equili-
+brada de masses i contribueix a mantenir la simetria
+aerodin` amica del coet durant el vol.
+3.3. Avantatges del disseny
+El nostre disseny presenta diversos avantatges fun-
+cionals i t` ecnics:
+Modularitat real: Permet treballar de mane-
+ra independent en cada m` odul i substituir-ne
+un sense haver de reconfigurar tot el conjunt.
+Facilitat de muntatge i acc´ es intern: Ideal
+per fer proves i ajustar components durant el
+desenvolupament.
+Estabilitat i robustesa estructural : El sis-
+tema d’encaix mec` anic amb cargols i guies ga-
+ranteix un muntatge ferm durant el llan¸ cament
+i l’impacte.
+Distribuci´ o interna optimitzada : Cada
+m` odul t´ e una funci´ o clara i una distribuci´ o
+d’espai pensada segons les necessitats de cada
+component.
+Compatibilitat aerodin` amica: El resultat fi-
+nal forma un cilindre suau i sim` etric, mini-
+mitzant la resist` encia de l’aire.
+5
+
+--- PAGE 6 ---
+3.4. Impressi´ o 3D d’alta qualitat amb
+tecnologia MJF
+Aquest disseny no hauria estat possible sense
+la col·laboraci´ o amb HP, amb qui vam tenir
+l’oportunitat d’imprimir les peces amb la tecnologia
+Multi Jet Fusion (MJF) , un sistema industrial
+d’impressi´ o 3D basat en pols que ofereix resultats
+professionals. A difer` encia d’altres m` etodes m´ es co-
+muns com l’FDM (modelatge per deposici´ o fosa), la
+tecnologia MJF utilitza una capa de pols de ma-
+terial t` ecnic (normalment PA12)sobre la qual
+s’apliquen agents de fusi´ o mitjan¸ cant injectors m´ ulti-
+ples. A continuaci´ o, una font de calor fa que nom´ es
+les zones tractades es fonguin i solidifiquin, creant pe-
+ces amb gran precisi´ o, uniformitat i resist` encia
+mec` anica. Gr` acies a aquesta tecnologia vam poder:
+Imprimir fins a quatre unitats del nostre
+disseny amb un acabat de superf´ ıcie molt net
+i sense irregularitats.
+Garantir un encaix exacte entre m` oduls, co-
+sa essencial per a la seguretat i funcionalitat del
+sistema.
+Reduir el pes estructural mantenint una elevada
+rigidesa.
+Dissenyar formes complexes que serien molt
+dif´ ıcils d’aconseguir amb altres tecnologies.
+A m´ es, el fet de col·laborar amb una empresa real com
+HP ens ha perm` esapropar-nos al m´ on professio-
+nal de l’enginyeria i entendre com es desenvolupen
+productes reals en entorns industrials.
+3.5. Motivacions del disseny modular
+Des del principi del projecte, vam tenir clar que
+vol´ ıem fugir d’un disseny monol´ ıtic. Les nostresmo-
+tivacions per adoptar una estructura modular
+s´ on:
+Organitzaci´ o i especialitzaci´ o: cada grup de
+treball podia centrar-se en el seu m` odul, millo-
+rant l’efici` encia.
+Iteraci´ o i millora cont´ ınua: ens ha perm` es
+redissenyar una part concreta sense haver de re-
+petir tot el proc´ es.
+Simulaci´ o d’una arquitectura espacial
+real: en molts sat` el·lits i sondes, la modulari-
+tat ´ es essencial per facilitar el muntatge i man-
+teniment. Ens ha semblat interessant traslladar
+aquest concepte en un context educatiu.
+3.6. Altres consideracions
+Durant el disseny, hem tingut en compte la
+compatibilitat amb la normativa del con-
+curs, incloent el di` ametre m` axim, la massa i
+l’´ us de materials segurs.
+Tamb´ e hem considerat aspectes com lagesti´ o
+t` ermica passiva(amb ventilaci´ o) i laprotec-
+ci´ o dels components internsdavant de vi-
+bracions i impactes.
+Hem previst espais per al marcatge del cen-
+tre de massa , factor important per assegurar
+un vol estable i dins dels requisits del projecte.
+6
+
+--- PAGE 7 ---
+4. Disseny del paracaigudes
+Per garantir un descens segur i controlat del Can-
+Sat, se li ha afegit un paracaigudes. L’objectiu prin-
+cipal ha estat optimitzar-ne el disseny per aconse-
+guir una estructura m´ es petita, lleugera i eficient. A
+trav´ es d’un proc´ es de revisi´ o t` ecnica i experimentaci´ o,
+s’han definit les dimensions per fer possible un des-
+cens de manera controlada. Aquest enfocament per-
+met no nom´ es incrementar la funcionalitat del dispo-
+sitiu, sin´ o tamb´ e adaptar-lo millor a les necessitats
+espec´ ıfiques del projecte.
+Despr´ es d’un seguit de c` alculs mitjan¸ cant diverses
+f´ ormules que relacionen els par` ametres de velocitat,
+pes i dimensions del MIDAS MK3 i la fabricaci´ o de di-
+versos prototips, les dades obtingudes mostren que els
+prototips de 37 cm i 43 cm presentaven velocitats de
+descens massa elevades, superant els 12 m/s. Aquestes
+velocitats s´ on inacceptables per garantir una caiguda
+segura i estable del sistema. En canvi, el prototip de
+48 cm de di` ametre semblava ser el m´ es prometedor.
+Tot i aix´ ı, vam apostar per posar en pr` actica altres
+m` etodes d’experimentaci´ o per posar a prova el fun-
+cionament del paracaigudes, per tal d’assegurar un
+descens encara m´ es apte. Gr` acies a l’ajut prestat per
+les entitats locals de Cerdanyola del Vall` es vam te-
+nir la possibilitat de realitzar alguns llan¸ caments des
+de dalt del campanar de l’esgl´ esia del poble. Algunes
+imatges es mostren en aquest v´ ıdeo.
+Finalment, despr´ es de tot aquest proc´ es experimen-
+tal, es va decidir afegir uns quants cent´ ımetres m´ es al
+di` ametre, que va assolir els 54 cm, per tal d’assegurar
+la caiguda final una vegada el coet deix´ es caure tots
+els CanSats.
+Pel que fa a la uni´ o entre el paracaigudes i el Can-
+Sat, originalment es va dissenyar una pe¸ ca feta amb
+model 3D en forma de disc per separar les sis cordes
+que subjecten el paracaigudes. M´ es tard, es va optar
+per fer forats en el propi disseny final del CanSat de
+manera directa i introduir els fils per cadascun dels
+forats corresponents.
+En ´ ultima inst` ancia, per motius est` etics, es va afe-
+gir el logo del centre educatiu al qual pertany Forat
+Engineering, i es va fer servir un material t` extil resis-
+tent i de color cridaner per afavorir una localitzaci´ o
+m´ es r` apida del CanSat un cop fos a terra:
+Figura 5: Resultat final del paracaigudes.
+7
+
+--- PAGE 8 ---
+5. Codi
+5.1. Software
+Un dels aspectes claus a destacar ´ es la programaci´ o
+del MIDAS MK3. El programari del dispositiu ´ es una
+part fonamental de la seva funcionalitat i assegura la
+recollida i l’an` alisi de les dades. Desenvolupar progra-
+mari per a un picosat` el·lit ´ es una tasca complexa que
+implica una s` erie de reptes, com optimitzar recursos,
+gestionar comunicacions i garantir la fiabilitat del sis-
+tema. Per poder realitzar aquest codi, s’ha utilitzat
+Micropython amb el compilador Thonny.
+Des del nostre punt de vista, MicroPython era el
+llenguatge perfecte per realitzar les tasques del MI-
+DAS MK3, ja que no t´ e una gran complexitat i la
+seva velocitat d’execuci´ o ´ es acceptable. Al llarg del
+projecte no ens hem trobat amb grans dificultats, tot
+i que en alguns moments hem hagut d’afrontar cer-
+tes limitacions i reptes t` ecnics que hem resolt de la
+manera m´ es eficient possible. Cal destacar que cap
+dels membres de l’equip tenia experi` encia pr` evia en
+MicroPython o Python, ja que el nostre llenguatge
+de programaci´ o principal ´ es Java, fet que ha suposat
+un repte addicional en el desenvolupament de la part
+programada del projecte.
+En aquest apartat es detalla com s’ha desenvolu-
+pat el programa del MIDAS MK3 en diferents etapes:
+configuraci´ o de sensors, calibraci´ o, recollida de dades,
+emmagatzematge i enviament. Cadascuna d’aquestes
+etapes implica una s` erie de tasques espec´ ıfiques i re-
+quisits diferents, i cal desenvolupar un programa que
+tingui la m` axima efici` encia per a tots els sensors i
+aparells interns del CanSat.
+El nostre CanSat compta amb un sensor BME280,
+que ens aporta les dades de temperatura, pressi´ o i hu-
+mitat, i amb el qual podem realitzar un c` alcul aproxi-
+mat de l’altura; un sensor BNO055, la IMU (Inertial
+Measurement Unit) del sat` el·lit; un LED, un Buzzer,
+una SD i l’antena LoRa E32. La c` amara de la missi´ o
+secundaria no ha requerit cap programaci´ o adicional
+a la que tenia de f` abrica.
+A continuaci´ o es mostrar` a un diagrama de flux del
+codi principal del MIDAS MK3, amb el qual es va
+llen¸ car el coet:
+Figura 6: Diagrama de flux principal del programari del
+MIDAS MK3
+De forma breu, el nostre codi calibra la IMU du-
+rant 30 segons sempre que el programa s’executa, i a
+continuaci´ o ja s’encenen el led i el buzzer, i els sen-
+sors recullen dades que, per un costat, es guarden a
+la SD i, per l’altre, s’envien a la central de terra a
+trav´ es de la LoRa. Cal destacar que, per obtenir una
+millor fiabilitat de l’antena, nom´ es s’envien les dades
+que hem considerat essencials. Aquestes dades s´ on: el
+comptador de programa, la temperatura, la pressi´ o,
+la humitat, l’altitud i l’acceleraci´ o en l’eix de les z.
+5.2. Disseny de la PCB
+A continuaci´ o es mostra el diagrama el` ectric del
+MIDAS MK3:
+Figura 7: Diagrama el` ectric de conexions
+8
+
+--- PAGE 9 ---
+5.3. Transmissi´ o de r` adio
+La transmissi´ o per r` adio va resultar ser una funci´ o
+complexa d’implementar durant el proc´ es de desen-
+volupament del projecte. Inicialment, tot i utilitzar
+la mateixa antena que actualment, es perdien alguns
+paquets de dades durant la transmissi´ o, mentre que
+d’altres arribaven desordenats.
+L’´ unica soluci´ o que hem trobat per resoldre aquest
+problema ha estat modificar el format de les dades
+transmeses. Abans, cada variable es transmetia jun-
+tament amb altres car` acters addicionals, fet que podia
+dificultar la correcta recepci´ o. Ara, en canvi, les da-
+des s’envien separades per comes, cosa que ha millorat
+significativament l’ordre i la integritat de la transmis-
+si´ o. A m´ es, les dades s’envien cada 20 ms perqu` e, en
+cas que es produeixi una p` erdua de dades, la central
+de terra continu¨ ı rebent una quantitat de dades sig-
+nificativa i rellevant.
+Per aquest motiu, hem decidit utilitzar el m` odul
+LoRaE32 433T30D funciona mitjan¸ cant un proto-
+col de comunicaci´ o sense fil anomenat LoRa. Aquest
+m` odul t´ e una velocitat de transmissi´ o de dades de
+19,2 kbps i es connecta a un dispositiu servidor mit-
+jan¸ cant una interf´ ıcie UART, amb una velocitat en
+bauds de 9600 bps.
+En resum, el m` odul LoRaE32 permet una comuni-
+caci´ o sense fil fiable i segura entre el dispositiu cen-
+tral i el m` odul, facilitant aix´ ı una transmissi´ o eficient
+de dades a llargues dist` ancies amb un baix consum
+d’energia.
+6. Resultats
+6.1. C` alcul de l’´ ındex de risc
+d’incendis (FWI)
+Aquest ´ ındex estima el risc i la intensitat poten-
+cial d’un incendi forestal a partir de dades meteo-
+rol` ogiques obtingudes al Meteocat (23/02/2025).
+Dades
+• W = 10 km/h (vent)
+• T = 10,8◦C (temperatura)
+• R = 0,1 mm (precipitaci´ o)
+• HR = 10 % (humitat relativa)
+FFMC (humitat de combustibles fins)
+M o = 147,2(101 − HR)
+59,5 + HR si R ≤ 0,5
+M o = M o+42,5·(R−0,5)·e−100/(251−M o)·
+
+1 − e−6,93/(R−0,5)
+
+Ed = 0,942T 0,679 +11 e
+T −100
+10 +0 ,18(21 − HR)(1 − e−0,115)
+Ko = 0,424
+ 
+1 −
+100 − HR
+100
+1,7!
++0,0694
+√
+W
+ 
+1 −
+100 − HR
+100
+8!
+K = Ko · 0,581 · e0,0365·T ; F F M C = 59,5(250 − M o)
+147,2 + M o
+6.1.1. DMC (humitat mitjana)
+DM C = m´ ax(0, 1,5(T − 10) + 0,5R)
+6.1.2. DC (humitat profunda)
+DC = m´ ax(0, 0,5(T − 10) + 0,1R)
+6.1.3. ISI (´ ındex d’expansi´ o inicial)
+ISI = 0,208 · W · e0,05039·F F M C
+9
+
+--- PAGE 10 ---
+6.1.4. BUI (c` arrega de combustible)
+BU I = DM C · DC
+DM C + DC si DM C + DC ̸= 0
+6.1.5. FWI (´ ındex final)
+F W I = m´ ax(0, ISI · e0,1·BU I−0,4)
+Resultats obtinguts
+• F F M C= 76,14
+• DM C = 1,20
+• DC = 0,44
+• ISI = 5,58
+• BU I = 0,33
+• F W I = 2,38
+Conclusi´ o:Un valor F W I = 2 ,38 indica un
+risc baix d’incendi forestal.
+6.2. Resultats d’altura, pressi´ o i temperatura
+Figura 8: Gr` afica d’altura
+Figura 9: Gr` afica de pressi´ o
+Figura 10: Gr` afica de temperatura
+10
+
+--- PAGE 11 ---
+7. Pressupostos
+La seg¨ uent taula mostra una llista detallada de les despeses necessaries per a produir el MIDAS MK3.
+Component Preu
+BME280 11.99 €
+IMU BNO-055 42.79 €
+Buzzer 7.59€
+LoRa 433730D 10.19 €
+LoRa Antenna 10,99 €
+LoRa Antenna - USB for configuration 9,35 €
+Micro-SD module 11,99 €
+Mico-SD 5,05 €
+LED 8,49 €
+Switch 9,99 €
+Raspberry Pi Pico W 14,90 €
+Parachute Fabric 8,70 €
+PCB 15 €
+3D design (proporcionat per SolidWorks i HP) 0 €
+Runcam Split 4 V2 82,99 €
+TOTAL 239,02€
+8. Difusi´ o i patrocinis
+El nostre grup de difusi´ o est` a format per persones
+que, a m´ es d’estar implicades en altres aspectes del
+CanSat, han decidit assumir tamb´ e la responsabili-
+tat de divulgar el projecte. Comptem amb la Carmen
+Ripol, el Dani Serrano, que ha participat en la part
+cient´ ıfica del projecte i la Zayneb Bachrouri, implica-
+da en la part f´ ısica de la missi´ o secund` aria sobre la
+tassa de combustible. A m´ es, rebem suport de com-
+panys d’equip i d’antics participants en el concurs
+CanSat.
+8.1. Per qu` e fem difusi´ o?
+Difondre el nostre projecte CanSat i el programa
+en general ´ es essencial per donar-lo a con` eixer a per-
+sones que podrien tenir una passi´ o desconeguda per
+la ci` encia i la tecnologia. A trav´ es d’aquest esfor¸ c,
+podem motivar els joves a explorar i involucrar-se en
+projectes educatius innovadors. Volem que m´ es per-
+sones es preguntin ¸ com funciona aix` o?¨ ı s’animin a ex-
+perimentar i descobrir per elles mateixes.
+A m´ es de fomentar l’aprenentatge extern, tamb´ e
+valorem el creixement personal i la col·laboraci´ o. Tre-
+ballar amb persones amb m´ es experi` encia ens permet
+aprendre dels nostres errors i millorar les nostres ha-
+bilitats. El nostre projecte no es limita a la tecnologia;
+tamb´ e es tracta de treballar en equip, superar obsta-
+cles i aprendre els uns dels altres. Volem transmetre
+que darrere de cada projecte reeixit hi ha hores de re-
+cerca, proves i esfor¸ c col·laboratiu, i que cada aven¸ c,
+per petit que sigui, ´ es motiu de celebraci´ o.
+8.2. Qu` e fem per divulgar el CanSat?
+A l’equip de difusi´ o del CanSat ens ocupem de tot
+all` o que, sense estar directament relacionat amb la
+creaci´ o del sat` el·lit, ´ es igualment important perqu` e la
+missi´ o sigui viable. Ens dividim en dues branques: la
+de patrocinadors i la de propagaci´ o del CanSat. La
+primera s’encarrega de buscar empreses, botigues o
+entitats disposades a donar suport econ` omic al pro-
+jecte. La segona tracta d’arribar al major nombre de
+persones possible per explicar qui som i qu` e fem. Per
+aconseguir-ho, utilitzem diverses xarxes socials com
+Instagram i TikTok, un lloc web dedicat, i p` osters
+informatius a tot l’institut.
+11
+
+--- PAGE 12 ---
+8.3. Qu` e hem fet fins ara?
+Des de l’inici, hem treballat per difondre tot el nos-
+tre proc´ es. Un dels nostres primers projectes va ser
+explicar el CanSat a les portes obertes de l’institut,
+informant les futures generacions de les oportunitats
+del programa. Posteriorment, vam crear un comp-
+te d’Instagram on compartim v´ ıdeos explicatius, el
+nostre progr´ es i imatges del nostre treball. Gr` acies a
+aquest perfil, tamb´ e vam dissenyar un logotip per al
+nostre CanSat, que ara utilitzem en tots els materials
+de difusi´ o.
+A banda de les xarxes socials, disposem d’una
+p` agina web exclusiva per explicar i donar visibilitat
+als projectes escolars: foratengeneering.com. Aquest
+espai ens ha perm` es divulgar el CanSat de mane-
+ra detallada, documentant no nom´ es la participaci´ o
+d’aquest any, sin´ o tamb´ e el progr´ es del projecte al
+llarg dels cursos anteriors. A m´ es, hem desenvolupat
+quatre p` osters informatius per penjar-los a l’institut,
+cadascun d’ells centrat en un aspecte diferent: els
+c` alculs f´ ısics, el m` odul variable del nostre CanSat,
+i dos dedicats a la missi´ o secund` aria.
+No ens limitem a divulgar el projecte entre les per-
+sones implicades, sin´ o que tamb´ e el fem con` eixer a
+aquells que encara no en saben res. Aix` o ho aconse-
+guim mitjan¸ cant presentacions a les generacions fu-
+tures que tindran l’oportunitat de participar-hi en els
+anys vinents, aix´ ı com en les portes obertes del nostre
+batxillerat, on donem a con` eixer el projecte als futurs
+estudiants interessats.
+8.4. Difusi´ o i col·laboraci´ o externa
+El nostre institut tamb´ e t´ e una pres` encia medi` atica
+considerable en l’` ambit local, havent col·laborat amb
+la Universitat Polit` ecnica de Catalunya en missions
+anteriors. Aquesta relaci´ o ha enfortit els vincles amb
+la comunitat acad` emica i ha fomentat la participa-
+ci´ o dels nostres estudiants en projectes d’innovaci´ o i
+recerca.
+Aquest any hem tingut la sort de rebre ajuda de i
+patrocinar a: HP, Solidworks, ALLPCB, Artillery, Se-
+rema, Meeting Point School of Languages, Nanusens
+i Dos Torres Sant Cugat.
+Finalment, comptem amb el suport d’empreses o
+entitats que ens acompanyen en aquesta missi´ o com
+a patrocinadors, fet que contribueix a garantir l’` exit
+del nostre projecte.
+9. Conclusi´ o
+En conclusi´ o, el projecte de construcci´ o de sat` el·lits
+a l’Institut Forat del Vent ha estat un aut` entic ` exit,
+no nom´ es pels resultats aconseguits sin´ o tamb´ e per
+la perseveran¸ ca, el treball en equip i la capacitat
+d’afrontar els reptes amb una actitud positiva i proac-
+tiva. Tot i l’imprevist ocorregut durant el llan¸ cament
+del darrer CanSat, aquest contratemps no ha dismi-
+nu¨ ıt el valor de la feina feta ni l’aprenentatge adquirit.
+Hem demostrat que, amb esfor¸ c i dedicaci´ o, ´ es possi-
+ble assolir objectius que semblen inabastables. Aquest
+projecte ens ha perm` es cr´ eixer com a estudiants i com
+a persones, i ens sentim orgullosos de poder compartir
+amb vosaltres el nostre proc´ es, les nostres solucions
+innovadores i el nostre comprom´ ıs amb la ci` encia i la
+tecnologia.
+Figura 11: Logos dels patrocinadors
+12

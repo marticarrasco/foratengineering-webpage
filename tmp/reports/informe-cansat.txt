@@ -1,0 +1,1012 @@
+
+--- PAGE 1 ---
+Informe tècnic SPIRA.
+Satèl·lit Pioner en la Indagació i Recerca de l’Aire
+Cerdanyola del Vallès, Institut Forat del Vent, Abril del 2026
+Éric Agüera Alessandra León Isaac Cruz
+Júlia Andión Julen Moras Gemma Viladrich
+Índex
+1 Presentació d’equip 1
+1.1 Qui som? . . . . . . . . . . . . . 1
+1.2 Tasques de l’equip . . . . . . . . . 1
+2 Missió Principal 1
+3 Missió secundària 1
+3.1 Visió general de la missió . . . . . 1
+3.2 Objectius . . . . . . . . . . . . . 2
+3.3 Sistemes de mostreig d’aire . . . 2
+3.3.1 Mostreig d’aire biològic . . 2
+3.3.2 Quantificaciódepartícules
+d’entre 1-10µm . . . . . . 2
+3.4 Procés posterior al recull de les
+mostres . . . . . . . . . . . . . . 3
+3.4.1 Variables . . . . . . . . . . 3
+3.4.2 Procés laboratori . . . . . 3
+3.5 Anàlisi de dades . . . . . . . . . . 3
+3.6 Visions per al Futur . . . . . . . . 4
+4 Disseny 4
+4.1 Introducció . . . . . . . . . . . . 4
+4.2 Característiques bàsiques i justifi-
+cació del disseny . . . . . . . . . . 5
+4.3 Objectius del disseny . . . . . . . 5
+4.4 Disseny estructural . . . . . . . . 5
+4.5 Avantatges del disseny modular . 5
+4.6 Disseny del paracaigudes . . . . . 6
+4.7 Formulació . . . . . . . . . . . . . 6
+4.8 Creació . . . . . . . . . . . . . . . 7
+5 Comunicacions, dades i execució 7
+5.1 Mesures de seguretat . . . . . . . 8
+5.2 Telemetria . . . . . . . . . . . . . 9
+5.3 PCB i electrònica . . . . . . . . . 9
+5.4 Execució . . . . . . . . . . . . . . 10
+5.5 Proves . . . . . . . . . . . . . . . 11
+6 Estimació del pressupost pel
+projecte 12
+7 Difusió del projecte 12
+
+--- PAGE 2 ---
+1 Presentació d’equip
+1.1 Qui som?
+Som un grup d’estudiants de primer de batxille-
+rat internacional amb interessos molt diversos
+que ens han portat a constituir un equip que
+destaca en àmbits molt diferents, des de la tec-
+nologia, la biologia, el marketing i la publicitat,
+però tots amb un objectiu comú: que la curiositat
+i el coneixement ens condueixin a construir un
+CanSat brillant, que respongui a les necessitats
+que afrontem com a societat.
+1.2 Tasques de l’equip
+•Julen Moras:Programació.
+• Alessandra León i Gemma Viladrich:
+Electrònica.
+•Júlia Andión:Missió secundària.
+•Isaac Cruz:Marquèting i Financiació.
+•Éric Agüera:Disseny 3D.
+2 Missió Principal
+La missió principal que ha de dur a terme el
+CanSat consisteix a recollir dades durant el seu
+descens; concretament, dades de temperatura i
+pressió atmosfèrica. Per fer-ho, l’SPIRA utilitza
+un sensor BME280 (vegeu l’apartat 5. Comuni-
+cacions, dades i execució), que detecta amb alta
+precisió la pressió, la temperatura i la humitat
+relativa.
+Aquestes dades es processen en temps real
+mitjançant la placa de control principal i es trans-
+meten a l’estació de terra mitjançant un mòdul
+de ràdio LoRa (detallat a l’apartat 5.2. Teleme-
+tria). El protocol de transmissió està configu-
+rat per enviar paquets de dades cada 100 a 200
+mil·lisegons, garantint una alta resolució tempo-
+ral durant tota la caiguda. Aquesta freqüencia
+de medició veloç ha estat possible gràcies a l’ús
+del paradigma de programació asíncrona.
+Finalment, un cop les dades són rebudes a la
+base, s’utilitza el programari de gestió de dades
+(proporcionat per ROCKWELL AUTOMATI-
+ON) per processar-les i generar gràfiques que
+representin l’evolució vertical de la temperatura
+i la pressió, cosa que permet també el càlcul in-
+directe de l’altitud en cada instant del vol.
+3 Missió secundària
+Actualment, una de les grans amenaces a les
+quals s’enfronta el món de la medicina moderna
+és la creixent resistència que presenten certes
+soques bacterianes, cada cop més nombroses, en-
+front dels antibiòtics. Aquest increment de la
+resistència dels microorganismes cap als antibiò-
+tics s’ha relacionat amb l’increment de les tempe-
+ratures globals, segons indiquen estudis recents
+com el de MacFadden et al. (2018) publicat a
+Nature Climate Change, on es vincula directa-
+ment l’augment de la temperatura mínima amb
+una major prevalença de soques resistents. Hi
+ha estudis que aproximen la taxa de mortalitat
+de 2050 a causa de la resistència als antibiòtics a
+una xifra de 10 milions de persones per any (de
+Kraker, Stewardson, and Harbarth 2016).
+Per altra banda, paral·lela, cada cop més
+estudis demostren el perill que comporten els
+bioaerosols, agents biològics d’entre 1m-10m si-
+tuats en suspensió a l’aire. Exposen perills com
+el creixent en la presència de malalties infeccioses,
+un augment en la taxa d’al·lèrgies i un risc més
+elevat de presentar malalties respiratòries entre
+els quals es troba el càncer de pulmó (Prana Air,
+2024).
+D’aquests dos alarmants successos neix SPI-
+RA, amb l’objectiu d’analitzar el grau de risc
+que l’aire que ens envolta suposa per a la nostra
+salut.
+3.1 Visió general de la missió
+La missió de SPIRA se centra a capturar agents
+biològics. És a dir, microorganismes suscepti-
+bles a originar qualsevol mena d’infecció. Ho fa
+mitjançant el mostreig d’aire en diferents alça-
+des, per ser capaços de comparar i contrastar
+l’abundància de microorganismes en cada nivell
+estipulat. Posteriorment, serà analitzada la re-
+sistència que presenten als antibiòtics i els anti-
+fúngics, concloent així el risc que poden arribar
+a suposar per a la nostra salut. L’objectiu 3 dels
+ODS, salut i benestar, concretament la clàusula
+3.9, reconeix el perill que presenten certs ambi-
+ents amb contaminació a l’aigua, el sòl i l’aire i
+la gestió que s’hauria de dur a terme per elimi-
+nar aquests riscos. SPIRA, amb el compromís
+1
+
+--- PAGE 3 ---
+d’avançar, s’inspira en aquest ODS per realitzar
+un mostreig de l’aire i col·laborar en la recerca
+científica cap a una societat més sana i amb més
+cura del medi ambient.
+3.2 Objectius
+El mòdul dissenyat per a la missió secundària
+permet realitzar tot un seguit de funcions que
+asseguren una captació de l’aire que compleix
+amb tots els paràmetres necessaris per a obtenir
+una lectura dels resultats significativa.
+• Captura de bioaerosols a diferents al-
+çades durant el vol de SPIRA:fixació
+de dues franges d’alçada per a les quals
+l’aire impactarà en una membrana de gela-
+tina, mitjançant l’ajuda d’una microbomba
+d’aire.
+• Recuperació i cultiu dels agents biolò-
+gics retinguts durant el vol de SPIRA:
+cultivar en plaques de petri els microorga-
+nismes capturats durant el vol de SPIRA
+i quantificar-los en UFC/m3 (nombre de
+colònies/volum).
+U F C/m3) = N colonies1000
+QT
+On Q = cabal (L/min) i T = temps (min).
+• Comparació del percentatge de su-
+pervivència de les UFC en presència
+d’antibiòtics:exposar els cultius a dife-
+rents tipus d’antibiòtics per tal de compa-
+rar el percentatge de supervivència entre
+capes. Si els microorganismes presenten
+una alta resistència, la capa en qüestió se-
+rà qualificada com a perillosa.
+• Identificació d’aïllats en cultius de
+capes perilloses:en cas de presentar una
+alta resistència a antibiòtics en alguna capa
+es realitzarà un cultiu aïllat per identificar
+el microorganisme responsable.
+• Anàlisi estadística de dades:per tal
+de garantir una interpretació rigorosa dels
+resultats obtinguts, es durà a terme una
+anàlisi estadística de les dades recollides.
+Dins de la anàlisi es determinaran les capes
+més perilloses per a la salut. Usant dades
+recollides per SPIRA i per l’eina Coper-
+nicus de la Unió Europea, s’analitzarà el
+moviment de les capes d’aire més perilloses
+per predir si aquestes podrien arribar al sòl
+i suposar un risc per a la salut.
+3.3 Sistemes de mostreig d’aire
+3.3.1 Mostreig d’aire biològic
+1. Membrana de gelatina 3 µm:Filtre
+viscós on s’adhereixen els microorganismes
+aeris.
+2. FiltresdexeringaMinisart®RCSRP15:
+Filtre de membrana de 0,22µm de PTFE.
+Permet el pas de l’aire, però impedeix l’en-
+trada de microorganismes.
+3. Microbomba d’aire DC 5v:Capaç de
+succionar uns 0,6-0,7 litres d’aire per mi-
+nut. Ajuda a aconseguir el volum d’aire
+necessari en els rangs determinants.
+4. Tubs de silicona estèrils:Uneixen la
+bomba d’aire amb el filtre.
+El sistema de mostreig consta d’una membra-
+na de gelatina on es capturen els bioaerosols i
+un segon filtre de 0,22 micres que actua com
+a aïllant, anticipant-se a la contaminació de la
+mostra recollida. Es realitza una captació d’aire
+a dos intervals d’alçades diferents, seleccionades
+estratègicament: Els 200 m d’alçada màxima i
+els 200m del punt mitjà del vol amb un interval
+de 100 m aproximadament on resten les dues
+bombes tancades. A més, de forma independent
+al CanSat, però amb un mateix sistema, es recu-
+llen mostres al nivell del sòl. Es registra també
+els temps de funcionament en una targeta SD.
+3.3.2 Quantificació de partícules d’entre
+1-10µm
+Sensor Bettair:la integració del sensor de Bet-
+tair a SPIRA ha capacitat al nostre picosatèl·lit
+quantificar el nombre de partícules d’entre 1-10m
+presents a l’aire. Donat que els bioaerosols es
+situen en aquesta franja de mides, som capaços
+d’atribuir el nombre exacte de partícules que hau-
+ran entrat en contacte amb el filtre de gelatina
+en relació amb la quantitat de microorganismes
+que son cultivats.
+2
+
+--- PAGE 4 ---
+3.4 Procés posterior al recull de les
+mostres
+3.4.1 Variables
+Figura 2: Variables de la primera investigació
+feta per SPIRA, cultiu i recompte de colònies
+Figura 3: Variables de la segona investigació
+feta per SPIRA, cultiu i recompte de colònies
+3.4.2 Procés laboratori
+En una àrea estèril del laboratori, les mostres
+es van cultivar i es van avaluar mitjançant l’ex-
+posició a diferents concentracions (6,5g·ml-1 i
+13g·ml-1 | 1,05l·ml-1 i 2,1l·ml-1) d’amoxicilina i
+àcid clavulànic (antibiòtic) i nistatina (antifún-
+gic). Posteriorment, basant-se en els resultats,
+es conclouran els trets de resistència bacteria-
+na dels microorganismes a les diferents capes.
+S’han fet cinc cultius per filtre, havent-hi dos
+filtres per cada alçada, per tant s’han obtingut
+deu resultats de cada alçada. Els cinc cultius són
+un per cada variable i un altre sense antibiòtic ni
+antifúngic, actuant com un grup control amb el
+qual fer comparacions. A part s’agafen blancs el
+dia del llançament, un mateix sistema que no rep
+cap feix d’aire (contorla la contaminació durant
+el muntatge del filtre).
+Figura 4: Dades del mostreig d’aire
+3.5 Anàlisi de dades
+On el volum d’aire es calcula mitjançant = cabal
+(L/min) i T=temps (min)
+∗Cabal de la bomba= 0,6 L/min
+Els resultats obtinguts de l’experiment són
+difícils de determinar pel poc temps passat entre
+la cultiu de les mostres agafades i les dates finals
+d’entrega d’aquest informe. Tot i això, hem
+pogut observar certes tendències que s’acosten
+a les nostres hipòtesis inicials. El gruix de la
+presència de colònies es situa en els cultius que
+no tenen cap mena de medicament. Pel que
+fan les rèpliques amb medicaments, en general
+no s’han observat colònies, a excepció d’algunes
+plaques amb concentracions baixes antibiòtics o
+antifúngics. En cap moment s’ha observat una
+Figures 5 i 6: Gràfic de la presència de UFC en
+diferents alçades i concentracions d’antibiòtics i
+la taula associada
+3
+
+--- PAGE 5 ---
+Figures 7 i 8: Gràfic de la presència de UFC en
+les diferents alçades i concentracions
+d’antifúngics i la taula associada
+clara resistència. Tot i això reincidim en el poc
+marge de temps per determinar resultats fiables
+3.6 Visions per al Futur
+Tot i que els resultats són encara provisionals, la
+missió secundària de SPIRA és significativa per a
+la nostra societat. El mecanisme que SPIRA usa
+per captar els microorganismes presents al nostre
+voltant, en forma de bioaerosols, són una manera
+innovadora d’estudiar la resistència als antibiò-
+tics i antifúngics en un ambient individualitzat.
+L’anàlisi de l’aire relativament ràpid que possi-
+bilita SPIRA és idoni per a la seva aplicació en
+estacions meteorològiques. En aquestes es podria
+Figura 9: Recull d’imatges realitzades durant les
+proves de laboratori de SPIRA els úlitms messos
+Figura 10: Placa amb el cultiu sense
+medicament de l’altura mitjana
+detectar la presència de microorganismes resis-
+tents en altes concentracions, no només en l’aire
+que entra en contacte amb nosaltres, sinó també
+el que se situa en capes més elevades. Aquesta
+anticipació que ens proporciona l’avantatge de
+les tres capes té moltes aplicacions que podrien
+fer més sana la nostra societat. L’avantatge de
+buscar en diferents capes d’aire ens ofereix una
+gamma més àmplia de bacteris i més possibilitat
+de trobar aquells resistents, això impulsaria la
+investigació cap a nous antibiòtics més efectius.
+A part suposaria una optimització de recursos en
+les receptes mèdiques, en conèixer un metge la
+situació del seu entorn particular, donat que po-
+dria distingir amb més facilitat el medicament a
+receptar. Finalment, l’estimació dels moviments
+dels bioaerosols mitjançant mapes isobàrics ens
+permetria crear mapes que estimin les concen-
+tracions de microorganismes a diferents altures
+del sòl. Obrint-nos a la possibilitat que bacteris
+de capes superiors puguin arribar a capes més
+baixes, en tal cas ja estaríem preparats. Seria
+un mètode efectiu i econòmic per a la prevenció
+de pandèmies.
+4 Disseny
+4.1 Introducció
+El projecte CanSat es caracteritza per unes li-
+mitacions d’espai i pes molt estrictes que con-
+dicionen de manera directa totes les decisions
+de disseny. En aquest context, el satèl·lit SPI-
+RA adopta un enfocament modular de 5 parts
+amb l’objectiu d’optimitzar el muntatge, facili-
+tar el manteniment i garantir la protecció dels
+components interns, tot assegurant alhora la fun-
+cionalitat i la robustesa del sistema.
+4
+
+--- PAGE 6 ---
+4.2 Característiques bàsiques i jus-
+tificació del disseny
+El disseny proposat es basa en un sistema d’as-
+semblatge mitjançant raïls i una unió roscada,
+eliminant completament la necessitat d’elements
+externs com cargols. Aquesta decisió no és úni-
+cament constructiva, sinó que respon a criteris
+funcionals i mediambientals.
+D’una banda, la supressió de cargols redueix
+el nombre d’elements no biodegradables del sis-
+tema. En escenaris adversos, com ara un mal
+funcionament del paracaigudes o un increment
+imprevist dels vents laterals que provoqui una
+desviació significativa del punt de descens, exis-
+teix la possibilitat que el CanSat no sigui recupe-
+rat. En aquest cas, el fet que l’estructura estigui
+formada majoritàriament per materials biode-
+gradables i sense elements metàl·lics addicionals
+minimitza l’impacte ambiental del dispositiu.
+D’altra banda, el disseny incorpora una pe-
+ça inferior intercanviable destinada a absorbir
+l’impacte amb el terra. Tot i que el descens es-
+tà controlat pel paracaigudes, el contacte final
+pot generar desperfectes mecànics. Amb aquesta
+configuració, els possibles danys es concentren
+en aquesta peça específica, de manera que només
+cal reemplaçar aquest mòdul i no la totalitat de
+l’estructura. Aquesta estratègia incrementa signi-
+ficativament la reutilització del sistema, reduint
+costos i millorant la sostenibilitat del projecte.
+A més, el plantejament modular permet un
+acoblament i desacoblament senzill i intuïtiu de
+tots els mòduls, facilitant tant el muntatge com
+les possibles modificacions. Això ofereix una
+gran flexibilitat per adaptar el CanSat a diferents
+missions secundàries o a futures iteracions del
+disseny.
+4.3 Objectius del disseny
+Els objectius principals que es busquen assolir
+amb el disseny modular del SPIRA són els se-
+güents:
+1. Protecció dels elements interns:la
+part inferior intercanviable absorbeix l’im-
+pacte i preserva la integritat dels compo-
+nents electrònics.
+2. Simplicitat estructural:la unió mitjan-
+çant rosca elimina la necessitat de cargols,
+reduint complexitat, temps de muntatge i
+nombre de components.
+3. Reutilització i sostenibilitat:el disseny
+modular permet substituir únicament les
+parts danyades, afavorint la reutilització
+del sistema i reduint residus.
+4. Accessibilitat i manteniment:l’estruc-
+tura desmuntable facilita l’accés als com-
+ponents interns per a revisions, proves i
+modificacions.
+5. Adaptabilitat:el sistema permet integrar
+diferents configuracions i mòduls segons les
+necessitats de la missió.
+4.4 Disseny estructural
+L’SPIRA utilitza un sistema modular de 4 parts
+per optimitzar la resistència i el muntatge: una
+planxa amb final circular i amb raïls per a una
+PCB estable (4.3), una tapa roscada de sacrifi-
+ci que absorbeix els impactes i immobilitza l’e-
+lectrònica (4.4), un cos central format per dos
+semicilindres units per raïls, un dels quals amb
+una base circular buida per al paracaigudes (4.2)
+amb rails a la base interior on s’encaixa l’altre
+semicercle (4.1). Tot el conjunt es fixa mitjan-
+çant la rosca a l’extrem que bloqueja l’estructura
+davant la força d’obertura del paracaigudes, ga-
+rantint una estabilitat mecànica total, l’absència
+de fissures i un manteniment ràpid i intuïtiu.
+Figures 4.1, 4.2, 4.3 i 4.4: Parts del disseny
+modular
+4.5 Avantatges del disseny modu-
+lar
+El disseny modular del SPIRA, basat en l’acobla-
+ment de les seves diferents parts mitjançant un
+sistema de ràils i unió roscada, ofereix una sèrie
+d’avantatges tant a nivell funcional com operatiu
+i mediambiental:
+5
+
+--- PAGE 7 ---
+1. Optimització dels costos i reutilitza-
+ció:la possibilitat de substituir únicament
+els mòduls danyats, especialment la peça
+inferior encarregada d’absorbir els impac-
+tes, permet reutilitzar la major part del
+CanSat després de cada vol, reduint signifi-
+cativament els costos de fabricació a mitjà
+i llarg termini.
+2. Simplicitat estructural i operativa:la
+unió mitjançant rosca elimina la necessitat
+de cargols i altres elements externs, reduint
+el nombre de components, simplificant el
+procés de muntatge i minimitzant possibles
+errors d’assemblatge.
+3. Reducció de l’impacte ambiental:l’ab-
+sència de cargols i la possibilitat de fabricar
+el sistema amb materials biodegradables
+disminueixen la presència d’elements no de-
+gradables. Això és especialment rellevant
+en escenaris en què el CanSat no pugui ser
+recuperat després del descens.
+4. Facilitat d’inspecció i manteniment:
+l’estructura desmuntable permet accedir
+de manera ràpida i directa a tots els com-
+ponents interns, facilitant les tasques de
+revisió, diagnosi i modificació del sistema.
+5. Adaptabilitat i flexibilitat de disseny:
+el caràcter modular permet integrar dife-
+rents missions secundàries o actualitzar
+components electrònics i mecànics sense
+necessitat de redissenyar completament el
+sistema.
+6. Robustesa davant l’impacte:la concen-
+tració dels esforços mecànics en un mòdul
+específic dissenyat per absorbir l’impacte
+millora la protecció de la resta del sistema
+i augmenta la seva durabilitat operativa.
+4.6 Disseny del paracaigudes
+Enllaç aProves del paracaigudes.
+Dades:
+•vcaiguda = 7 m/s
+•massa = 0,350g
+•g= 9,81 m/s2
+•p (densitat aire)= 1,15 kg /m3
+• Cd = coeficient de resistència aerodinà-
+mic en paracaigudes hemisfèric (el valor és
+0,62).
+• Sp= superfície del paracaigudes (en el nos-
+tre cas una semiesfera)
+Figura 5: Diagrama de cos lliure
+4.7 Formulació
+Per determinar la mida adequada del paracaigu-
+des, es considera el règim de caiguda a velocitat
+constant (velocitat terminal). En aquesta situ-
+ació, l’acceleració és nul·la i, per tant, la suma
+de forces és zero. Això implica que la força de
+resistència aerodinàmica compensa exactament
+el pes del CanSat:
+X
+F= 0⇒F R =F G
+On:
+FG =m·g F R = 1
+2 ρ CD A v2
+Igualant ambdues expressions, s’obté:
+m·g= 1
+2 ρ CD A v2
+D’aquí es pot aïllar l’àrea efectiva del para-
+caigudes:
+A= 2m g
+ρ CD v2
+Substituint els valors del nostre sistema:
+m= 0,35kg,
+g= 9,81m/s 2,
+ρ= 1,15kg/m 3,
+CD = 0,62,
+v= 7m/s
+A= 2·0,35·9,81
+1,15·0,62·7 2 = 0,197m 2
+A≈1965cm 2
+Aquestaàreacorresponalasuperfícieefectiva
+necessària per garantir una velocitat de descens
+aproximada de 7 m/s en les condicions atmosfè-
+riques considerades.
+6
+
+--- PAGE 8 ---
+Un cop determinada l’àrea efectiva necessària
+del paracaigudes A = Sp, cal obtenir les seves
+dimensions reals. En un paracaigudes hemisfèric,
+l’àrea efectivaSp correspon a la projecció sobre
+un pla horitzontal, i no a la superfície real del
+teixit.
+Segons la literatura tècnica [PARACHUTE
+CONSTANTS], la relació entre el diàmetre pro-
+jectat Dp i el diàmetre realDo d’un paracaigudes
+hemisfèric és:
+Dp
+Do
+= 0,66(1)
+A partir d’aquesta relació, es pot establir la
+connexió entre l’àrea projectadaSp i l’àrea real
+So. Tenint en compte que l’àrea d’un cercle és
+proporcional al quadrat del diàmetre, es dedueix:
+Sp
+So = 0,66 2 = 0,435(2)
+Per tant, l’àrea real del paracaigudes és:
+So= Sp
+0,435 (3)
+Substituint el valor obtingut prèviament:
+So= 0,197
+0,435 ≈0,452m 2
+Amb aquesta àrea real, es pot calcular el
+diàmetre del paracaigudes assumint una forma
+circular:
+So=πr 2 =π
+ d
+2
+2
+(4)
+Aïllant el diàmetre:
+d= 2
+r
+So
+π (5)
+Substituint:
+d= 2
+r
+0,452
+π ≈0,758m= 75,8cm
+Per tant, el radi és aproximadament:
+r≈37,9cm
+Un cop determinat el radi, es pot definir la ge-
+ometria del paracaigudes. En el nostre cas, s’ha
+optat per un disseny format per 8 gors (panells),
+que corresponen a un octàgon regular inscrit en
+un cercle de radir.
+La longitud del costat d’aquest octàgon es
+pot calcular mitjançant:
+a= 2Rsin
+ π
+8
+
+(6)
+Substituint:
+a= 2·37,9·sin(22,5 ◦)≈29,0cm
+Aquesta longitud correspon a la base de cada
+panell del paracaigudes, i permet definir amb
+precisió la seva construcció.
+4.8 Creació
+Incorporem les dades a la web
+Spherical Parachute Patterns.
+Ens dibuixa elsgors per poder retallar-los,
+cosir-los i crear un primer prototip.
+5 Comunicacions, dades i exe-
+cució
+El codi desenvolupat per al CanSat 2026 presen-
+ta importants reptes. El fet de requerir mesures
+precises en l’altura i acceleració del nostre sa-
+tèl·lit implica la necessitat d’un sistema robust
+i d’alt rendiment, juntament amb components i
+sensors fiables que assegurin la màxima precisió
+possible. Per aquest motiu, s’ha optat per utilit-
+zar el llenguatge de programació MicroPython,
+degut a la seva simplicitat, flexibilitat i fiabilitat
+en entorns embeguts.
+Com a controlador central s’ha escollit una
+Raspberry Pi Pico 2, un microcontrolador que
+coordina tots els mòduls i sensors del CanSat.
+Una de les principals raons d’aquesta elecció és la
+seva arquitectura de doble nucli (dual-core), que
+permet executar processos de manera concurrent,
+tot i que gràcies al llenguatge micropython es
+pot utilitzar l’asincronia de forma encara més
+òptima: amb la llibreriauasyncio, sense necesitat
+d’explotar els dos processadors, cosa que seria
+més costosa energèticament.
+Aquesta característica és especialment relle-
+vant en el nostre cas, ja que alguns sensors uti-
+litzats presenten temps de lectura elevats. Con-
+cretament, determinades mesures poden requerir
+fins a 5 segons per ser completades. Si aquestes
+operacions es gestionessin de manera seqüencial
+dins d’un únic fil d’execució, el sistema quedaria
+7
+
+--- PAGE 9 ---
+bloquejat durant aquest interval de temps, impe-
+dint la lectura d’altres sensors i provocant una
+pèrdua significativa de dades.
+Per evitar aquesta limitació, s’ha adoptat
+un model de programació asíncrona. D’aquesta
+manera, es poden separar els processos crítics
+—com la lectura contínua de sensors d’altura o
+acceleració— dels processos més lents, com les
+lectures que requereixen més temps d’adquisició.
+Això garanteix que el sistema pugui continuar
+monitoritzant les variables essencials sense inter-
+rupcions, mantenint una alta resolució temporal
+en les dades recollides.
+Aquest plantejament serà detallat amb més
+profunditat en apartats posteriors, on s’explicarà
+l’estructura concreta del sistema d’execució i la
+gestió dels diferents fils de treball.
+A més d’aquestes capacitats, la Raspberry Pi
+Pico 2 destaca per la seva mida reduïda (22,58 x
+49,86 mm), que s’adapta perfectament als estric-
+tes requisits dimensionals de la competició.
+Finalment, un altre factor determinant ha
+estat el seu baix consum energètic: en operació
+normal, el consum oscil·la entre 0,066 W en repòs
+i 1,5 W en ple funcionament, fet que la conver-
+teix en una solució òptima tenint en compte les
+limitacions energètiques del projecte i el temps
+de funcionament requerit (aproximadament 4
+hores).
+Figura 6: Raspberry Pi Pico 2
+5.1 Mesures de seguretat
+Tot i que la Raspberry Pi Pico 2 proporciona
+una base robusta per al control del sistema, el
+funcionament del CanSat depèn críticament de
+diversos sensors i processos que poden fallar per
+causes externes (soroll, vibracions, errors de lec-
+tura) o internes (errors de codi o saturació del
+sistema). Per aquest motiu, s’han dissenyat di-
+ferents mecanismes de redundància i seguretat
+per garantir l’execució correcta de la missió.
+Un dels riscos principals és la possible pèrdua
+de dades durant el vol. Atès que la transmissió
+per ràdio pot ser inestable o patir pèrdues de
+paquets, s’ha implementat un sistema de registre
+local independent, que emmagatzema totes les
+dades directament al CanSat mitjançant una
+targeta microSD.
+Figura 7: Sensor BME280
+Figura 8: Mòdul SD
+No obstant això, l’escriptura contínua a la
+targeta SD comporta un cost temporal elevat,
+ja que les operacions d’entrada/sortida poden
+bloquejar l’execució del programa durant inter-
+vals no negligibles. Això és especialment crític
+en un sistema que requereix lectures freqüents i
+precises dels sensors.
+Per evitar aquesta limitació, s’ha adoptat una
+estratègia de gestió de dades basada en l’emma-
+gatzematge temporal en memòria interna. Les
+dades es recullen en petits paquets i s’acumulen
+en un buffer; concretament, s’agrupen cinc pa-
+quets consecutius abans de realitzar qualsevol
+operació costosa. Aquesta estratègia permet re-
+duir el nombre d’accessos a la memòria externa
+i mantenir el sistema operatiu amb una latència
+mínima.
+Pel que fa a la transmissió de dades, és impor-
+tant remarcar que el seu objectiu principal és la
+monitorització en temps real, però no constitueix
+el mecanisme principal d’emmagatzematge. Per
+aquest motiu, no és necessari mantenir una alta
+freqüència d’enviament. S’ha establert un esque-
+ma en el qual, de cada sis paquets generats, cinc
+es guarden localment i el sisè s’envia per ràdio.
+Això permet disposar d’informació en temps real
+amb una freqüència suficient (aproximadament
+una dada per segon), alhora que es minimitza
+l’impacte temporal de les transmissions sobre el
+sistema.
+Un altre punt crític és la detecció de l’inici
+del descens. Aquesta es basa principalment en
+el sensor d’acceleració BNO055. Una fallada en
+aquest sensor impediria determinar l’altura màxi-
+ma assolida i, per tant, comprometria l’activació
+8
+
+--- PAGE 10 ---
+de les bombes d’aire.
+Per mitigar aquest risc, s’ha implementat un
+sistema redundant basat en el sensor baromètric
+BME280. Mitjançant l’anàlisi de la variació de
+la pressió atmosfèrica, es pot estimar l’altitud i
+detectar un canvi de tendència (pas de pujada a
+descens), permetent identificar l’inici del descens
+encara que el sensor d’acceleració falli.
+Finalment, en el cas que ambdós sistemes
+automàtics fallessin, s’ha previst un mecanisme
+de control manual des de l’estació de terra. A
+través del sistema de comunicacions per ràdio, es
+poden enviar instruccions directes al CanSat per
+forçar l’activació de les bombes d’aire, assegurant
+així que la missió secundària es pugui executar
+en qualsevol escenari.
+En conjunt, aquestes mesures defineixen una
+arquitectura tolerant a fallades, en què cada ele-
+ment crític disposa d’almenys un sistema alter-
+natiu, garantint la màxima fiabilitat possible
+durant el vol.
+Figura 9: Sensor BNO055
+5.2 Telemetria
+Pel que fa a la transmissió i recepció de dades
+per radiofreqüència, el sistema es basa en l’ús
+de dos mòduls LoRa E220-900T22D de la marca
+EBYTE, operant a la banda de 868 MHz, fet
+que permet assolir un gran abast amb un consum
+energètic reduït.
+A la central de terra s’utilitza una antena
+direccional Yagi de 12 dBi de guany, que permet
+concentrar el senyal en una direcció concreta i,
+per tant, millorar significativament la qualitat
+de la comunicació i reduir la pèrdua de paquets.
+Figura 10: Mòdul LoRa
+Figura 12: Antena Yagi
+5.3 PCB i electrònica
+La PCB del CanSat ha estat feta en una placa de
+circuit imprès de quatre capes. Les dues capes
+internes han estat dedicades, una, a l’alimentació
+del circuit i, l’altra, al GND. A través de solda-
+dura THT (through-out hole) amb estany, hem
+soldat els components descrits anteriorment a la
+PCB. Ho hem fet així perquè els components tin-
+guin un accés directa a totes les capes (cosa que
+no es pot aconseguir amb les soldadures SMD, o
+sourface mount, que necessiten l’ús de vies per
+poder arribar a les capes internes de la PCB).
+Per organitzar la disposició dels components,
+hem tingut en compte les possibles interferències
+entre components. Per exemple, el BNO pot ser
+afectat per les interferències dels altres compo-
+nents, degut a que mesura el camp magnètic, per
+això està en una banda i, l’antena, a l’altra.
+Tots els components son alimentats per la
+sortida de voltatge de la Raspberry, la qual és
+alimentada directament desde la sortida del pri-
+mer regulador de la placa. A l’entrada de la
+Raspberry hi ha 5 vols i en surten 3 cap als
+components. Paral·lelament, hem posat un altre
+regulador independent per alimentar les bombes
+d’aire i el sensor de Bettair. Donat que les bom-
+bes i el sensor van a 5 volts, tenir una sortida
+directa de la pila a través d’un altre regulador
+evita una caiguda de tensió en la resta de com-
+ponents en el moment que les bombes s’activen.
+Per aquesta mateixa raó, el circuit del segon re-
+gulador porta 2 condensadors de 0,22F, mentre
+que el que alimenta la Raspberry en porta un de
+0,22F i un altre de 0,1F.
+Cal esmentar que les pistes d’alimentació, su-
+mat a que tenen la seva capa interna independent
+i aïllada, tenen un gruix de 0.6mm, a diferència
+de les altres pistes (les que van als pins digi-
+tals i a la Raspberry), que tenen un gruix de
+0.3mm. L’objectiu de fer el gruix de les pistes
+d’alimentació més ample és evitar sobreescalfa-
+ments, perquè així puguin soportar intensitats
+majors, aconseguint així reduir les caigudes de
+voltatge i augmentar la fiabilitat del circuit. A
+més a més, les pistes de les bombes també son
+una mica més gruixudes, pel fet que les bombes
+d’aire són components que generen grans caigu-
+des de tensió quan s’encenen i així evitem que la
+placa s’escalfi massa.
+9
+
+--- PAGE 11 ---
+Figura 13: Esquema PCB
+5.4 Execució
+El sistema d’execució del CanSat ha estat disse-
+nyat per garantir simultàniament una alta pre-
+cisió en la presa de dades i una correcta gestió
+de les comunicacions, tot evitant bloquejos o
+pèrdues d’informació.
+En el moment de l’activació, es realitza la
+calibració de tots els sensors i es verifica el seu
+correcte funcionament, detectant possibles errors.
+A continuació, dins del bucle principal d’execu-
+ció, es procedeix a l’adquisició de les dades cor-
+responents a la missió principal mitjançant el
+sensor BME280. Aquestes dades es transmeten
+via ràdio i, posteriorment, s’afegeixen a un buffer
+de dades. Quan aquest buffer assoleix la seva
+capacitat màxima, el conjunt de dades s’escriu
+a la targeta SD, optimitzant així el nombre d’o-
+peracions d’obertura i tancament del dispositiu
+d’emmagatzematge.
+Paral·lelament, elsensordeBettair(PM2012B)
+enregistra dades amb una periodicitat de 5 se-
+gons. Per garantir que aquest procés no interfe-
+reixi amb l’adquisició de dades d’altitud ni amb
+l’execució de la missió secundària, s’ha imple-
+mentat un bucle d’execució asíncron encarregat
+de gestionar la lectura d’aquest sensor de manera
+concurrent amb el bucle principal.
+Posteriorment a la cal·libració, el programa
+queda a l’espera del moment de llençament (que
+es calcularà amb un marge de 100 metres per
+a saber que el cohet s’ha elevat).En arribar a
+l’altura màxima assolida pel cohet (amb uns
+10 metres de marge de seguretat) el codi entre
+en estat de descens. A partir d’aquest instant,
+s’inicia la missió secundària.
+La primera bomba d’aire s’activa immedia-
+tament i el sistema passa a controlar el descens
+mitjançant la mesura contínua de l’altitud. Quan
+el CanSat arriba aproximadament a la meitat
+Figura 1: Diagrama de flux principal
+de l’altura màxima assolida (Hmax
+2 ), es desactiva
+la primera bomba i s’activa la segona, perme-
+tent la captura de mostres en diferents capes
+atmosfèriques.
+Finalment, en detectar-se la proximitat al
+terra (amb un marge de seguretat per evitar
+contaminacions), es desactiva la segona bomba i
+s’activen els sistemes de localització, com el GPS
+i el brunzidor.
+Tot i això, la implementació d’aquesta lògica
+presenta una dificultat fonamental: la necessitat
+de mantenir una alta freqüència de lectura dels
+sensors d’altitud i acceleració, sense interrupci-
+ons, mentre es gestionen altres processos més
+lents.
+En particular, el sensor de partícules pro-
+porcionat per Bettair, utilitzat per mesurar la
+concentració de bioaerosols, requereix aproxima-
+dament cinc segons per completar una lectura.
+10
+
+--- PAGE 12 ---
+Figura 2: Diagrama de flux principal
+Si aquest procés es gestionés de manera seqüen-
+cial, el sistema quedaria bloquejat durant aquest
+interval, impedint la lectura d’altres sensors crí-
+tics i comprometent la precisió de la detecció de
+les diferents fases del vol.
+De manera similar, la transmissió de dades
+per ràdio també introdueix latències significati-
+ves, ja que el mòdul LoRa necessita un temps
+mínim per completar cada enviament. Intentar
+transmetre dades de forma contínua pot provocar
+pèrdua de paquets o bloqueig del sistema.
+Per resoldre aquestes limitacions, s’ha adop-
+tat una arquitectura basada en programació asín-
+crona. El sistema es divideix en dos fluxos d’e-
+xecució principals:
+• Fil principal (temps crític):encarregat
+de la lectura contínua dels sensors d’altitud
+i acceleració, així com del control de l’es-
+tat del sistema i l’activació de les bombes.
+Aquest fil ha de funcionar amb latència mí-
+nima i no pot ser bloquejat en cap moment.
+• Fil asíncron (temps no crític):encarre-
+gat de gestionar les operacions més lentes,
+comlalecturadelsensordepartícules, l’em-
+magatzematge de dades i la transmissió per
+ràdio.
+Pel que fa a la gestió de dades, s’ha implemen-
+tat un sistema de buffer en memòria interna. Les
+dades es recullen de forma contínua i s’agrupen
+en paquets; concretament, s’emmagatzemen cinc
+paquets consecutius abans de realitzar qualsevol
+operació costosa. El sisè paquet es transmet per
+ràdio, mentre que tots els paquets es guarden
+posteriorment a la targeta SD.
+Aquesta estratègia permet reduir dràstica-
+ment la freqüència de transmissions, mantenint
+únicament una actualització en temps real aproxi-
+madament cada segon, suficient per al seguiment
+del vol. Al mateix temps, es garanteix que to-
+tes les dades es conserven localment amb una
+resolució molt superior per a l’anàlisi posterior.
+En conjunt, aquesta arquitectura desacobla
+els processos crítics dels no crítics, permetent
+que el sistema mantingui una alta precisió en la
+presa de dades sense sacrificar la fiabilitat de la
+comunicació ni la integritat de la informació.
+5.5 Proves
+Al llarg del desenvolupament del maquinari i
+programari del nostre CanSat hem dut a terme
+diverses proves que ens han ajudat a diagnosticar
+el funcionament d’aquest. En primer lloc, calia
+assegurar-se que les comunicacions per ràdio eren
+fiables. Amb aquesta finalitat, vam dur a terme
+una prova de camp, on vam poder comprovar
+el rang de les antenes i els mòduls LoRa per a
+assegurar que arribaven als estàndards demanats
+pel concurs, i vam comprovar que l’antena era
+capaç de proporcionar-nos un rang mínim sufici-
+ent, fins i tot tenint en compte els obstacles que
+vam trobar en provar-ho en un carrer transitat.
+Enllaç als vídeos de la prova de rang de l’an-
+tena:
+Vídeos prova de rang de l’antena
+Posteriorment, vam trobar que era necessari
+verificar la fiabilitat del sistema de recol·lecció
+d’aire. Les bombes estaran connectades a un
+MOSFET que controlarà el pas de corrent a la
+bomba des de la bateria mitjançant una senyal
+digital de la Raspberry. Per a provar el sistema,
+hem connectat les bombes, la bateria i el MOS-
+FET a l’altímetre per a simular el funcionament
+real. A més, hem connectat un buzzer que ens
+proporcionarà un feedback sonor. Aquesta prova
+ha demostrat que les bombes i el sistema que les
+activa funcionen a la perfecció, juntament amb
+l’altímetre, i això assegurarà que la nostra missió
+secundària sigui fiable.
+Enllaç als vídeos de la prova de les bombes
+d’aire:
+Vídeos de la prova de les bombes d’aire
+11
+
+--- PAGE 13 ---
+6 Estimació del pressupost pel
+projecte
+Component Preu
+MCU Raspberry Pi Pico 2 10€
+Sensor BME 280 6,09€
+Sensor BNO 055 38,51€
+Mòdul LoRa E220-900T22D 5,99€
+Mòdul GPS NEO-7M-0 17,99€
+Mini bomba d’aire Dc3V 8,79€x2
+Filtre de xeringa PVDF 4,86€x5
+Filtres de gelatina 8,37€x5
+T otal estimat: 162,34€
+Taula 3: Pressupost dels components
+7 Difusió del projecte
+L’estratègia de comunicació de l’equip es cana-
+litza a través d’una presència activa a les xarxes
+socials, una pàgina web pròpia i el suport de
+diversos mitjans de comunicació. Gràcies a l’ex-
+periència prèvia de l’institut en la participació
+d’anteriors edicions i la col·laboració ambCosmic
+Researchl’any 2024, el projecte gaudeix d’una sò-
+lida base acadèmica i mediàtica en l’àmbit local.
+Més enllà de la divulgació digital, l’equip aposta
+per una vessant educatiu mitjançant presentaci-
+ons a futures generacions d’alumnes i jornades de
+portes obertes, amb l’objectiu de fomentar la cul-
+tura científica i la participació en projectes de re-
+cerca. Finalment, SPIRA compta amb el suport
+econòmic i logístic d’entitats i empreses del teixit
+empresarial del nostre entorn, que han apostat
+pel projecte com a patrocinadors. Aquest any, el
+projecte ha viscut un creixement clar i sostingut
+en l’àmbit de la comunicació, superant els resul-
+tats d’edicions anteriors i consolidant una presèn-
+cia mediàtica significativa. A Instagram, s’han
+acumulat 21.324 visualitzacions en sis mesos. El
+creixement ha estat progressiu, però l’evolució re-
+cent és especialment destacable: gairebé el 40Un
+punt d’inflexió important ha estat la publicació
+al periòdic local TOT Cerdanyola. Més enllà de
+l’increment de visualitzacions, aquesta aparició
+ha aportat credibilitat i reconeixement extern,
+reforçant la percepció del projecte com una inici-
+ativa sòlida i amb projecció real. Pel que fa als
+patrocinadors, les col·laboracions establertes han
+tingut un impacte directe i mesurable: Applus
+— Hem pogut fer proves de la resistencia externa
+HP — Ens ha imprès l’estructura en 3D amb
+SLA Sartorius — Ens ha donat els filtres per
+poder fer l’estudi de la missió secundaria i que
+ha sigut clau perquè tenen un cost molt elevat.
+Bettair — Ens ha donat un sensor de partícules
+que ens permet fer un estudi més rigorós.Fruteria
+Olga, Meeting Point i Eurocir — Ens han donat
+un bon suport economic. Aquestes aliances no
+s’han limitat a l’aportació de recursos: també
+han obert portes i ampliat la xarxa del projecte,
+evidenciant un progrés que va més enllà del que
+és visible. En conjunt, el projecte ha millorat la
+seva visibilitat i ha fet un pas endavant en conso-
+lidació, establint bases sòlides per al creixement
+futur.
+•MEETING POINT:Suport econòmic.
+•FRUTERIA OLGA:Suport econòmic.
+• APLUS:Proves de resistència i pressió
+del nostre picosatèl·lit.
+•ALLPCB:Impressió de la PCB.
+• HP:Impressió i disseny 3D amb tecnologia
+Multi Jet Fusion.
+• SOLIDWORKS:Llicència per poder fer
+el disseny.
+• ROCKWELL AUTOMATION:
+Software de gestió de dades.
+• UAB:Assessorament dels procediments
+experimentals de la part biològica.
+• REGIDORIA DE SALUT I MEDI
+AMBIENT:Suport en la difusió del pro-
+jecte.
+Figura 14: Patrocinadors
+12

@@ -1,0 +1,1450 @@
+
+--- PAGE 1 ---
+MIDAS’ Design Report
+CanSat Competition
+Albert Fern´ andez, Lucia Gim´ enez, Elin Iandoli, V´ ıctor L´ opez, Asier Melero, Josep Rodr´ ıguez
+Mentor: Marcos S´ anchez,
+Institut Forat del Vent, Cerdanyola del Vall` es, Catalunya, Spain
+24. april 2024
+Abstract
+This design report aims to present the development process of the construction of M.I.D.A.S. (Mul-
+tifunctional Integrated Data Analysing Satellite), a pico satellite designed to be launched inside a small
+rocket and deployed from a height of 1km. Upon launch, the MIDAS will fall and a parachute will
+deploy in order to ensure its stable descent. The satellite’s structure is defined by a 3D model, while
+its electronics are contained within two PCBs. The MIDAS’ primary mission is to measure and analyze
+temperature and atmospheric pressure. Its secondary mission consists in the evaluation of bioaresols’
+impact on our environment, aiming to diminish their harm on our society and health. This report will
+explain the design of the MIDAS, as well as the testing and validation process leading up to its launch.
+The following video provides an insight into the MIDAS functionality and construction.
+Contents
+1 Introduction 2
+1.1 Team Organisation . . . . . . . . . . 2
+2 MIDAS’ missions 2
+2.1 Primary Mission . . . . . . . . . . . 2
+2.2 Secondary Mission . . . . . . . . . . 3
+2.2.1 Theoretical Framework . . . 3
+2.2.2 Airborne bacteria . . . . . . . 3
+2.2.3 Fungal Spores . . . . . . . . . 4
+2.2.4 Airborn bacteria and fungi
+spores analisys . . . . . . . . 4
+2.2.5 Conditions that influence bioaerosol’s
+spread . . . . . . . . . . . . . 4
+2.2.6 Secondary Mission’s execution 4
+2.2.7 Applications and technology
+transfer . . . . . . . . . . . . 5
+3 MIDAS’ Design 5
+3.1 3D design . . . . . . . . . . . . . . . 5
+3.1.1 Components of the design . . 5
+3.2 3D design - Loops Evolution Process 6
+3.3 Aeronautical Design . . . . . . . . . 6
+3.3.1 Parachute . . . . . . . . . . . 6
+3.3.2 Evolution and tests . . . . . . 7
+3.3.3 Wind Tunnel test . . . . . . . 7
+3.4 Electrical Design . . . . . . . . . . . 7
+3.4.1 Components of the system . . 7
+3.4.2 Consumptions table . . . . . 8
+3.4.3 PCB design . . . . . . . . . . 8
+3.4.4 Radio transmission . . . . . . 8
+3.5 Radio transmission study . . . . . . 9
+3.5.1 LoRa parameters . . . . . . . 9
+3.5.2 LoRa performance . . . . . . 9
+3.5.3 Ground Base Antenna and
+Tracker . . . . . . . . . . . . 9
+3.5.4 Transmission protocol . . . . 9
+3.5.5 Ground Base Graphical User
+Interface . . . . . . . . . . . . 9
+3.6 Software design . . . . . . . . . . . . 10
+4 Results 11
+4.1 Structural design and aerodynamics 11
+4.1.1 Electronics . . . . . . . . . . 11
+4.1.2 Data transmission . . . . . . 11
+4.2 Data analysis . . . . . . . . . . . . . 11
+4.2.1 Primary Mission . . . . . . . 11
+4.2.2 Secondary Mission . . . . . . 12
+5 Budget 12
+6 Communications 12
+6.1 Sponsors . . . . . . . . . . . . . . . . 12
+6.2 Social media . . . . . . . . . . . . . . 13
+7 Conclusion 13
+8 Appendix 13
+8.1 Recieved packets on launch day . . . 13
+
+--- PAGE 2 ---
+1. Introduction
+Forat Engineering is a group of highly motivated and
+hardworking students. With a passion for engineering
+and scientific development, and a drive to learn, they
+have come together to tackle the challenge of design-
+ing and launching the MIDAS pico satellite. As shown
+in the Venn diagram (see Figure 1), the MIDAS is a
+multidisciplinary project which involves several engi-
+neering, science and company management disciplines.
+Figure 1: Venn diagram containing the disciplines
+involved in the CanSat project.
+The design process of MIDAS involving all these
+areas of knowledge has been subjected to various tests
+and changes repeatedly. Once the first decision on a
+specific topic was made, it was subjected to experi-
+ments and tests to verify its qualities. If it failed in
+these tests, alternatives were always thought of and
+were tested again, consistently searching for the best
+option (following the engineering loops cycle). This
+process of creation is called the loops method. In the
+following Gantt Diagram all the tasks are schematized.
+This report aims to provide an in-depth look into
+the design and development of the MIDAS pico satel-
+lite, highlighting the hard work of the Forat Engineer-
+ing group.
+1.1. Team Organisation
+Engineering projects can be complex and involve many
+different tasks that require specific expertise. When a
+team faces a challenge of this caliber, it is essential
+to administer the tasks among team members. This
+means assigning duties to each person based on their
+skills and knowledge.
+Distributing the workload ensures that each team
+member can focus on their area of expertise and get
+their required work done efficiently. For example, if
+the project involves designing a new product, one team
+member could be responsible for the creation of the
+mechanical design, while another team partner could
+work on the electrical design or take care about the
+purchase of the required components. In fact, when
+every member of the team is responsible for a con-
+crete area, they are more likely to catch the errors or
+oversights that take place through the process, which
+could go undetected otherwise. This reduces the risk of
+making mistakes and significantly improves the overall
+quality of the project.
+In addition, distributing the workload allows team
+members to collaborate effectively. Each individual
+can share their ideas and knowledge with others, lead-
+ing to better solutions, better ideas and a more suc-
+cessful result in the end.
+By managing this issue, team members also avoid
+feeling overwhelmed or overworked as they can concen-
+trate mainly on their job and not on the whole scheme.
+Each individual is able to work on their assigned tasks
+without handling the pressure of having too much to do
+ahead or postponing the work because of the thought
+that if you don’t do it, somebody will, as it happens in
+some other cases. This is the perfect way to increase
+productivity and guarantee that the project is done on
+time.
+Overall, following these steps on an engineering
+project, such as this one, is fundamental for its suc-
+cess. It allows team members to work competently,
+collaborate fruitfully, and produce high-quality results.
+This is why each team member has been assigned a
+specific task that matches their profile and their strengths:
+• Lucia Gim´ enez: Ground station Developer,
+data analyst, and Community Manager
+• Elin Iandoli: Bioaerosol Treatment Specialist
+• Josep Rodr´ ıguez:Structural Design Manager
+• Albert Fern´ andez:Data transmission expert
+• Asier Melero: Aerodynamics Specialist
+• Victor L´ opez:Electronics supervisor
+Figure 2: Asier Melero, Lucia Gim´ enez, Albert
+Fern´ andez, Elin Iandoli, Josep Rodr´ ıguez, V´ ıctor
+L´ opez and the mentor, Marcos S´ anchez
+2. MIDAS’ missions
+2.1. Primary Mission
+The primary mission the CanSat must carry out con-
+sists of gathering data during its descent; specifically,
+temperature and pressure data. To do this, the MIDAS
+uses a BME280 sensor that detects pressure, tempera-
+ture and humidity and then transmits the findings to
+the ground base via a LoRa module radio every 100 to
+200 milliseconds. Finally, once the results are received,
+they are processed and displayed graphically to depict
+their evolution over time.
+2
+
+--- PAGE 3 ---
+2.2. Secondary Mission
+The secondary mission aims to study air contaminants,
+predict the distribution of infectious diseases and iden-
+tify potential environmental anomalies. In order to do
+so, MIDAS intends to detect diverse types of atmo-
+spheric bioaerosol and analyze the conditions that ex-
+ert influence on its development. This approach could
+pave the way for the implementation of policies aimed
+at regulating the spread of bioaerosols, thereby con-
+tributing to an improvement in overall quality of life.
+This mission is aligned with several of the UN’s
+Sustainable Development Goals (SDG) (see figure 3).
+For starters, it is undoubtedly related to Goal 3, as
+it has into consideration the effects that exposure to
+pathogenic bioaresols has on the health and well-being
+of the population. Moreover, the mission manifestly
+relates to goal number 12. This is because precise
+detection of airborne bacteria and fungi helps regu-
+late anomalies caused by antrophogenic facilities, ul-
+timately promoting sustainable consumption and pro-
+duction patterns. Finally, the secondary mission takes
+into consideration goal number 13, climate action, and
+15, life on land; as mentioned previously, this mission
+helps with the supervision of the environment’s well-
+being and the conservation of the ecosystem’s balance.
+Figure 3: SDG aligned with our mission [6]
+2.2.1. Theoretical Framework
+Bioaerosol is the set of organic matter particles with
+a diameter between 0,001 µm and 100 µm that are
+released by the biosphere into the atmosphere and re-
+main suspended in the air. These particles tend to be
+fungal spores, bacteria, viruses, algae, pollen and other
+kinds of debris derived both from animals and plants.
+Bioaerosol is frequently emitted by the agitation of
+various materials, such as those found in forests, agri-
+cultural areas, cities, or marine environments. This
+can happen due to processes like the decomposition
+of organic matter, the release of particles from vege-
+tation, events like natural disasters or even activities
+such as construction. In figure 4), a visual explanation
+of bioaresol’s spread around the environment is shown:
+Figure 4: Bioaerosol’s dispersion [3]
+The atmosphere is a key component of ecosystems,
+as it is a microbial habitat, full of life regardless of its
+challenging low temperatures and other conditions. It
+allows the reproduction of bacteria and is essential for
+fungal spore and plant pollen dispersal. Nevertheless,
+the atmosphere is, too, often vulnerable to contamina-
+tion of biological and chemical nature. Occasionally,
+bioaerosol’s presence in certain environments can cause
+health issues to humans through respiration, ingestion
+or contact with skin. [3] [10]
+Therefore, as mentioned previously, it is essential
+to understand that, although bioaerosol plays a crucial
+role in ecosystems, its unregulated spread could involve
+risks that, if managed incorrectly, can be dreadful for
+the environment and human health.
+2.2.2. Airborne bacteria
+It is a known fact that airborne bacteria, which are mi-
+croorganisms found in the atmosphere, can cause infec-
+tious diseases and respiratory illnesses such as asthma,
+whooping cough or even measles. Some examples of
+airborne pathogenic bacteria areClostridium, Legionella,
+Tuberculous or Escherichia Coli bacteria .
+Airborne bacteria should not be an alarming phe-
+nomenon, as their dispersion occurs naturally. How-
+ever, during certain anthropogenic activities, some kinds
+of bacteria get aerosolized (reduced to particles small
+enough to float in the air), impacting on the stan-
+dard equilibrium of ecosystems and causing the dis-
+eases mentioned previously.
+One of the most renowned examples of this issue is
+the sewage worker’s syndrome, which occurs in wastew-
+ater treatment plants (see figure 6). In these facili-
+ties, bacteria produced during the treatment process
+get aerosolized in tiny water droplets or transported
+by dust particles. If waste is managed poorly, these
+bacteria can not only put workers’ health in danger,
+but also affect many other organisms in the surround-
+ing area. [1]
+Figure 5: Map of wastewater treatment plants in
+Spain by capacity.[4]
+Another additional anthropogenic activity respon-
+sible for changes in the bioaerosol levels is the livestock
+and agriculture industry. Bacteria that come from ani-
+mals yet are capable of infecting humans are known as
+zoonotic bacteria, and they are a common and predom-
+inant issue that the livestock industry faces. Although
+infection happens most commonly through skin con-
+tact, if bacteria such as Bacillus anthracis, Escherichia
+Coli or Coxiella burnetii get aerosolized they can spread
+and infect humans. The aerosolization of pathogenic
+bacteria in this industry is caused mainly by animal
+residue management and animal feeding operations.
+3
+
+--- PAGE 4 ---
+Due to these reasons, it is essential to carry out
+a study to research the incidence and accumulation of
+airborne bacteria in order to differentiate between re-
+gions where the quality of the air is at stable levels and
+where there’s an upturn in the bacteria’s concentra-
+tion. This way, regulations could be applied to main-
+tain the amount of bacteria at the desirable values.
+2.2.3. Fungal Spores
+Another abundant component of biological aerosols are
+fungal spores. These get ejected from fungus into the
+air and transported by the wind. On account of their
+minimal size and their abundant presence in air, spores
+often end up in humans’ respiratory tracts, causing in-
+fections and allergies. Furthermore, they tend to evolve
+from other biological matter and proliferate in humid
+spaces, so it is common to locate them in composting
+facilities, water-damaged buildings and crops.
+Recent studies show that, with the mechanization
+and industrialization of biological compost, abundant
+aggregations of Aspergillus fumigatus’ spores have been
+released into the atmosphere, causing health issues such
+as aspergillosis. Other kinds of pathogenic fungal spores
+are Schizophyllum commune, Alternaria, Cladosporium
+and Penicillium. [7] Besides their direct effects on the
+respiratory tract of humans and other animals, spores
+can additionally contaminate food and cause digestive
+tract infections.
+2.2.4. Airborn bacteria and fungi spores analisys
+The main culturable organisms present in the atmo-
+sphere are precisely airborn bacteria and fungi spores.
+These not only tend to be the most abundant particles
+in bioaerosol, but also are frequently ejected, as men-
+tioned previously, from industrial facilities and other
+anthropogenic activities. Therefore, they are, in fact,
+the cause of the majority of bioaerosol-related health
+problems.
+2.2.5. Conditions that influence bioaerosol’s spread
+Concentration, type and dispersion of bioaerosols can
+drastically change from urban areas to rural environ-
+ments. This suggests that airborne biological matter
+is influenced by different atmospheric conditions, and,
+subsequently, the effect of certain bioaerosol emissions
+on ecosystems and communities can notoriously change
+under favorable circumstances.
+Considering this, one of MIDAS’ missions is to study
+these environmental conditions in relation to the con-
+centration and type of particles detected, in order to
+comprehend which circumstances can lead to greater
+extent of bioaerosol spread. To achieve this goal, tem-
+perature, pression and humidity sensors have been im-
+plemented onto the satellite.
+• Humidity: Water is crucial for bioaerosol trans-
+portation, mainly due to the fact that it avoids
+its desiccation. This underlines the relationship
+between humidity and biological particle concen-
+tration in the atmosphere. The team aims to
+study humidity through BME280 as a way to
+prove the correlation between this factor and bi-
+ological aerosol and, ultimately, predict bioaerosol
+concentration.
+• Temperature: Elevated temperatures can lead
+to increased water evaporation, consequently low-
+ering humidity levels. As noted earlier, humid-
+ity levels are directly linked to the presence of
+bioaerosols, hence high temperatures similarly
+contribute to their spread. MIDAS intends to
+analyse this relationship using the BME280.
+2.2.6. Secondary Mission’s execution
+To execute this secondary mission, a Petri dish has
+been installed. This method of cultivation allows our
+team to capture viable airborn bacteria and fungi spores
+as means to subsequently analyze them in a lab. Upon
+Midas landing, the Petri dish will be incubated for ap-
+proximately 72 hours and it will later be analysed to
+determine the kinds of captured organisms and iden-
+tify the colonies as accurately as possible. Then, the
+study will be quantified employing the colony forming
+units (CFU) in order to determine the amount of vi-
+able bacteria and fungi per m3 of air and therefore be
+able to compare these concentrations to other samples.
+• Previous testing
+With the intention of verifying the effectiveness of us-
+ing an agar plate to sample airborne microbes, a test
+has been conducted, placing two Petri dishes outdoors
+and leaving them for 4 hours horizontally and exposed
+to air of two separated areas. Afterwards, they were
+incubated for four days. Results (seen in the follow-
+ing image) showed positive outcomes since numerous
+colonies of fungi and bacteria developed successfully.
+The following graph illustrates the development of the
+colonies in dish 1 (in red) and dish 2 (in blue).
+Figure 6: Colonies that have been developed in both
+dishes
+In addition to this, the IMA (Index of Microbial Air
+contamination) has been calculated and defined using
+the five rates of air quality listed on Table 1 below. It
+is noteworthy to enhance that this index is determined
+by the colonies formed on a Petry dish with a 9cm
+diameter after being exposed for an hour to air.
+IMA Very goodGood Fair Bad Very bad
+No. of colonies 0-5 6-25 26-50 51-75 ≥76
+Table 1: Index of Microbial Air Contamination [9]
+4
+
+--- PAGE 5 ---
+To determine the air quality using the IMA, the
+final counts of microbial colonies on the Petri dishes
+were analysed. The first dish ended with 93 colonies,
+and the second dish had 84 colonies. To estimate the
+rate at which microbes settled, it was assumed they
+did so at a constant rate throughout the exposure pe-
+riod (four hours). Therefore, the total counts were di-
+vided by four, representing each hour of exposure. This
+calculation resulted in an average hourly formation of
+23.25 colonies on the first dish and 21 colonies on the
+second dish. Based on these hourly averages and the
+criteria for the IMA (see table 1), the air quality was
+classified as good.
+• Results obtained on launch day
+IMA is an index used for passive air sampling such as
+the test mentioned, in which the Petri dish remained
+on ground and the airborne particles precipitated on
+it. However, the team realised that MIDAS’ sampling
+method is active, as a known volume of air will blow
+during descent on the Petri dish. Consequently, the
+obtained data cannot be indexed using IMA; rather, it
+should be expressed in CFU per m3 of air.
+As mentioned previously, in order to do so, the
+amount of total colonies in MIDAS’ Petri Dish must
+be counted and, subsequently, divided by the amount
+of m3 of air blown on the dish while descending. This
+magnitude can be defined with the following equations
+1:
+S × v = V
+V × t = A (1)
+where S equals the surface area of the Petri dish
+(908 mm2), v equals the MIDAS velocity (m/s),V equals
+the air volume per second ( m3/s), t equals time (s),
+and A equals the total amount of air ( m3).
+Taking this into account, in Section 4.2.2, the data
+gathered on the launch day has been employed in these
+calculations to analyze the obtained results.
+2.2.7. Applications and technology transfer
+Lastly, it is necessary to consider how this mission
+could be applied in a real life setting, and to what
+extent it could be useful to society.
+Bioaerosol research is not yet a completely under-
+stood topic and still lacks research. This is due to
+the variability of the results and the different sampling
+techniques employed all around the world. Moreover,
+nowadays, bioaerosol sampling technologies are still
+not exhaustively developed, especially for outdoors cir-
+cumstances.
+In this regard, MIDAS undoubtedly has the poten-
+tial to exert a significant impact. The integration of the
+Petri dish and sensors enables the satellite to gather
+samples with a vertical range exceeding 1km above the
+Earth’s surface, thereby facilitating the collection of
+precise and relevant data pertaining to specific regions.
+Through the application of this technology, communi-
+ties stand to gain a heightened comprehension of their
+air quality and its implications for the environment.
+Furthermore, MIDAS is capable of detecting anoma-
+lies caused by anthropogenic activities, such as the
+agricultural industry and other facilities. Consequently,
+the CanSat provides security and control over possi-
+ble bioaerosol irregularities and can help moderate its
+spread.
+Precisely, the team intends to deploy MIDAS through-
+out various regions in Catalonia, with the goal of as-
+sessing whether the different anthropogenic activities
+mentioned previously are truly correlated to bioarosols’
+proliferation. For instance, having into consideration
+figure 6, the picosatellite could be thrown both in in-
+land regions such as La Vall D’Aran, where less water
+treatment plants are built, and in Barcelona, the city
+hosting the vast majority of these infrastructures. The
+results obtained will allow the verification of the rela-
+tionship of proportionality between bioaerosol and the
+amount of water treatment plants constructed. These
+findings will serve as crucial data for authorities to de-
+velop and implement policies aimed at regulating an-
+thropogenic activities and diminishing the spread of
+bioaerosols, thereby fostering a healthier and more sus-
+tainable environment for Catalonia.
+3. MIDAS’ Design
+3.1. 3D design
+The current 3D design, created with SolidWorks, has
+a diameter of 66 mm and a height of 115 mm approx-
+imately. It has been printed using Artillery’s powder
+printing technology, which provides more design possi-
+bilities due to increased precision and greater strength.
+3.1.1. Components of the design
+The 3D design (see figure 8) is a mixture of function-
+ality and simplicity, consisting of only two parts joined
+among each other: a main cylinder and a top cover.
+• Upper cover: The upper cover of the picosatel-
+lite is used to hold both the parachute and the
+upper PCB. Additionally, it is designed to inte-
+grate sensors and components that need to be in
+contact with the outside (BME, LED, GPS...).
+Figure 7: MIDAS’ upper cover
+• Cylinder: The main cylinder consists of a base
+accommodating the Petri dish, alongside a grid
+designed in 3D which serves as a protective fil-
+ter against external contamination upon MIDAS
+fallout. Enclosed within the main cylinder struc-
+ture are also the LiPo batteries and the lower
+PCB. As means to prevent the satellite from
+5
+
+--- PAGE 6 ---
+overheating, incorporated within the cylinder there
+is a ventilation grill which functions as cooler for
+the alimentation system.
+(a) 3D Cylinder
+ (b) Petri Dish imple-
+mentation
+Figure 8: MIDAS’ main cylinder parts
+The design created for the MIDAS, therefore, stands
+out for its simplicity, yet is still capable of satisfying
+the requirements imposed by both the primary and
+secondary mission.
+3.2. 3D design - Loops Evolution Process
+Throughout the development of MIDAS, the 3D design
+has undergone significant changes, mainly in order to
+optimize the Petri dish’s functionality while mantain-
+ing it uncontaminated. In Table 2, the modifications
+implemented in the model are detailed.
+Model Explanation Problems Solutions
+1 Model consisting of
+a main cylinder and
+a lower compartment
+containing the Petri
+dish and a servo
+mechanism aimed at
+opening a lid to allow
+airflow onto the dish.
+Unstable con-
+nection between
+the main cylinder
+and the lower
+compartment.
+Implemen-
+tation of holes
+for nails that
+allow a more
+stable connec-
+tion among the
+two sections.
+2 Same as Model 1
+but with a better
+implemented system
+of connection between
+parts.
+Difficulties with
+the electrical
+integration of the
+servo and the
+opening of the
+lower lid.
+Realization that
+the opening sys-
+tem design is
+not adequate
+solution for the
+Petri dish im-
+plementation.
+3 Sole cylinder with
+a 34 diameter hole
+containing the Petri
+Dish. Elimination,
+therefore, of the lower
+compartment and the
+servo mechanism.
+Petri dish un-
+protected from
+contamination
+upon landing.
+Cylinder height
+(100 mm) not
+optimal for the
+integration of
+all the sensors
+MIDAS contains
+Idea to imple-
+ment a grid to
+shield the dish.
+4 Updated cylinder
+height (115 mm).
+Exhaustive search for
+an adequate grid to
+shelter the dish.
+Petri dish dif-
+ficulty still un-
+solved.
+Realization
+that the grid
+ought to be a
+3D piece and,
+consequently ,
+can be designed
+using Solid
+W orks.
+5 Implementation of
+the grid design onto
+the satellite. Adding
+of apertures to allow
+GPS, switch and LED
+to be in contact with
+the outside.
+System overheats
+rapidly .
+Necessity to im-
+plement ventila-
+tion holes.
+5 Integration of venti-
+lation apertures with
+the shapes of rhom-
+bus. This was sug-
+gested by Open Labs
+as means to reduce
+supports needed for
+printing.
+All problems were
+solved
+3D design is
+suitable for
+undertaking
+MIDAS’ mis-
+sions.
+Table 2: Design Evolution
+The following image 9 showcases all the models de-
+signed.
+Figure 9: Evolution of the 3D design.
+3.3. Aeronautical Design
+A parachute was built for the CanSat to ensure a slow
+and stable descent of MIDAS. The report details the
+process of determining the dimensions needed to achieve
+the desired velocity.
+3.3.1. Parachute
+The first step is to calculate the parachute’s dimen-
+sions. The following nomenclature is defined: Sp (pro-
+jected area), So (optimal real area), Dp (projected di-
+ameter), Do (optimal diameter)
+Figure 10: Free-body parachute diagram and surface
+formula intuition
+Figure 10 shows the forces and formulas involded
+on a stationary descent. Knowing that the parachute
+should descend at a velocity of around 8 m/s, and also
+knowing the weight of MIDAS, the values needed to
+deduce the surface can be determined. They are: g ≈
+9, 81, mM IDAS ≈ 0, 3kg, ρ ≈ 1, 15kg/m 3 [2], CD ≈
+0, 62 [2], v ≈ 8m/s.
+Therefore, the optimal projected area is shown in
+Equation 3.3.1.
+Sp = 2mg
+ρv2CD
+≈ 2 × 0, 3 × 9, 81
+1, 15 × 82 × 0, 62 ≈ 1289, 884cm2
+(2)
+However, to build the parachute, the real area of
+the parachute has to be known, and not it’s projected
+area. From [2] we know that the relationship of the
+projected diameter in comparison to the real diameter
+in an hemispherical parachute should be:
+Dp
+Do
+= 0, 66 (3)
+From Equation 3 the relationship between the two sur-
+faces can be deduced in Equation 4.
+0, 66 = Dp
+Do
+=
+q
+4Sp
+π
+q
+4So
+π
+=⇒ Sp
+So
+= 0, 662 = 0, 435 (4)
+6
+
+--- PAGE 7 ---
+Therefore, the real parachute area is computed in Equa-
+tion 5.
+So = Sp
+0, 435 ≈ 0, 1289844292
+0, 435 ≈ 2961, 592cm2 (5)
+Knowing the parachute’s area, the diameter can be
+deduced in Equation 6.
+So = πr2 = π
+ d
+2
+2
+=⇒ (6)
+=⇒ d =
+r
+4So
+π = 2
+r
+So
+π = 61, 486cm
+However, as explained in [2], a hole added in the
+center improves the flight stability and reduces target
+range landing during its descent . On top of this, from
+[2] we can see how in Equation 3 the space of the hole
+is included to calculate the relationship in between the
+real and the projected area. Knowing that the hole’s
+area should be around 10% of the real area, the hole
+diameter can be determined in Equation 7
+Shole= 0,1So = 296,1592cm2 =⇒ d = 2
+q
+Shole
+π = 19,418cm
+(7)
+In order to build the parachute, 6 parachute gores
+were made, each one of them having the dimensions
+obtained from [8]. Those 6 gores were sewed together,
+and then attached each one to a rope, all converging to
+the MIDAS 3D model via a system of swivels. These
+patterns are the ones being used to manufacture the
+parachute.
+3.3.2. Evolution and tests
+In Table 3, the different tests are described, as well as
+all the different versions that have been created. There
+are some videos in the form of external links in blue
+with the corresponding test number.
+T est Explanation Problems Solutions
+1
+Circular, 40 cm,
+Rubbish bag, 300 g
+Lack of stability
+and too high de-
+scent speed
+Changes
+parachute size
+and shape
+2
+Hemispherical,
+60cm, Interior
+hole of 5 cm
+V ery low descent
+speed and low
+resistance of the
+fabric
+Reduction of the
+parachute size
+and use of profes-
+sional parachute
+fabric
+3
+40cm, militar
+parachute fabric,
+interior hole of
+10cm
+Ropes were tan-
+gled after and
+parachute spined
+a lot
+3D piece to sep-
+arate the ropes
+and fishing swivel
+to allow rotation
+4
+Circular piece
+with 6 holes to
+separate ropes,
+rotational swivel
+between them and
+the CanSat
+All problems
+were solved
+The parachute
+works perfectly
+and falls at the
+optimal speed
+Table 3: Parachute loops evolution process.
+The following video displays a compilation of the
+tests executed with the ultimate parachute design.
+3.3.3. Wind Tunnel test
+For the aerodynamic test, a wind tunnel was designed
+to determine the velocity at which the CanSat would
+descend and compare it with the theoretical velocity
+(8 m/s). Figure 11(a) shows the model build to do
+the test and Figure 11(b) shows how the wind tunnel
+diagram.
+(a) Real model
+ (b) Diagram
+Figure 11: Wind tunnel
+The tension created by the drag of the parachute
+decreases the net force acting on the weight, changing
+the weight detected by our Arduino scale. This varia-
+tion is used with the air velocity to calculate the drag
+coefficient of our parachute formula 8:
+CD = 2∆mg
+ρSpv2 (8)
+The different values measured in the experiment
+were: ∆ m = 0 , 0398 ± 0, 0047kg, Sp =0, 1289844m2,
+R = 287 J
+kg·K , T = 294, 85 ±0, 1K, g = 9, 81m/s2, P =
+100608, 7 ± 0, 001P a, v = 2, 8m/s2, ρ = 1.189kg/m 3
+Therefore, from Equation 8 CD can be found.
+CD = 2∆mgρ
+Spv2 = 0.61 ± 0.025 (9)
+vreal =
+s
+2∆mgρ
+SpCD
+= 8.0653 ± 0.16545m/s (10)
+The result is a really satisfactory value of the real
+velocity, with its error, inside our theoretical velocity,
+8m/s. This is proof that the parachute has the right
+dimensions and thanks to the wind tunnel, this results
+could be found.
+3.4. Electrical Design
+3.4.1. Components of the system
+Figure 12: Electric components diagram
+7
+
+--- PAGE 8 ---
+In Table 4, all the sensors that MIDAS contains and
+their connections. The initial main board was an Ar-
+duino Nano, but was then changed to a Raspberry Pi
+Pico board for the sake of RAM capabilities.
+Component
+name
+Connections F unction
+Environment
+sensor
+(BME280)
+Vcc-3,3V,
+SCL-GP5,
+SDA-GP4,
+GND-GND
+This sensor is capable of measuring hu-
+midity , temperature, pressure and al-
+titude, in a very short response time.
+The measurement characteristics are
+maintained in a temperature range
+from −40 to+85 C° with an accuracy of
+±1C° and resolution of 0 .01C°, and for
+pressure 300 − 1100hP a, accuracy of
+±1P a, and resolution of 0 .18P a.
+Inertial
+measur-
+ment unit
+(IMU/BNO-
+055)
+Vcc-3.3V,
+SCL-GP5,
+SDA-GP4,
+GND-GND
+An Inertial Measurement Unit (IMU)
+is defined as a 9 axis sensor that mea-
+sures orientation, velocity , and gravita-
+tional forces by combining accelerome-
+ter, gyroscope, and magnetometer into
+one. IMUs used to be big sized sensors,
+but thanks to recent developments like
+MEMS technology are now more com-
+monly seen as miniaturized sensors.
+Buzzer Vcc-3.3V,
+GP13,
+GND-GND
+The Arduino buzzer is a device that
+produces sound when an electric cur-
+rent passes through it. The Arduino
+buzzer can be connected directly to the
+Arduino and produce different tones by
+giving electric pulses of different fre-
+quencies to the buzzer.
+GPS
+(GT-U7)
+Vcc-3.3V,
+Tx-Dpin,
+Rx-Dpin,
+GND-GND
+This Arduino GPS uses a system of
+triangulation and transmission of ra-
+dio frequency waves through a satellite
+that is in range to calculate the posi-
+tion and exact times of data transmis-
+sion. The GPS returns the precise co-
+ordinates, the time and day at the mo-
+ment of connection and the speed.
+LoRa
+(433T30D)
+GND-GND,
+Vcc-5v,
+AUX-Dpin,
+RX-TX,
+TX-RX,
+M1-Dpin
+M0-Dpin
+LoRa is a wireless modulation tech-
+nique derived from Chirp Spread Spec-
+trum (CSS) technology . CSS uses wide-
+band linear frequency modulated chirp
+pulses to encode information. LoRa
+can operate on the following license-
+free subgigahertz ISM bands: 433 MHz,
+868 MHz and 915 MHz.
+MicroCard
+SD
+Vcc-5V,
+SCK-D13,
+MISO-D12,
+MOSI-D11,
+GND-GND
+An SD reader is a device that allows
+to use an SD card as storage thanks to
+their large capacity and small size.
+Table 4: All the sensors the MIDAS includes with
+their pins and a brief description.
+3.4.2. Consumptions table
+The following Table 5 details the consumption of the
+MIDAS sensors.
+Component V oltage
+(V)
+Current
+(mA)
+W orking
+power
+consump-
+tion (mW)
+Idle power
+consump-
+tion (mW)
+Environment
+sensor
+(BME280)
+3,3 1,5 5 1
+Inertial
+measure-
+ment unit
+(IMU/BNO-
+055)
+3,3 3 10 1
+Buzzer 5 4 20 1
+GPS (GT-
+U7)
+3,3 15 50 1
+LoRa
+(433T30D)
+3,3 30 100 1
+MicroCard
+SD
+3,3 3 10 1
+Raspberry
+Pi Pico
+5 60 300 100
+Table 5: Consumptions table
+3.4.3. PCB design
+MIDAS has 2 double-sided printed circuit boards (PCB)
+where all the required sensors are mounted. The lower
+board contains the Raspberry Pico, the SD card, the
+IMU and the BME280, while the upper board is re-
+served for the GPS, LED, buzzer and antenna.
+(a) Superior
+ (b) Inferior
+(c) Superior
+ (d) Inferior
+Figure 13: Wiring and PCB diagram
+3.4.4. Radio transmission
+The radio transmission proved to be a challenging fea-
+ture to implement during the development process of
+the project. Initially, the team used the SX1278 (Ra-
+02) LoRa Module together with the PZSSD001 SD
+module to communicate with the Raspberry Pico. How-
+ever, this setup caused several issues, as both modules
+communicated via SPI protocol, and the SD module
+blocked the channel for the LoRa to communicate, and
+vice versa. Despite trying a great number of SD mod-
+ules from different manufacturers, the team could not
+find a solution to this problem until they found that
+a resistor between the MISO pins of the two modules
+could solve the issue. After optimizing the parameters
+that are detailed in Section 3.5, the team could only
+achieve a range of 150 meters with a decent rate of 300
+ms, which was not satisfactory.
+Therefore, the team opted for a deep research to
+find another possibility, and decided to use the LoraE32-
+433T30D module, which operates using a wireless com-
+munication protocol called LoRa. This module has a
+data transmission rate of 19.2 kbps and is connected
+to a host device using a UART interface with a baud
+rate of 9600 bps. The communication between the Lo-
+raE32 module and the host device is open, but to en-
+sure data privacy, the transmitted data is encrypted
+using a start and end byte that are added to the data
+payload before transmission. The host device sends
+the encrypted payload to the LoraE32 module using
+the UART interface, which then modulates the data
+into a LoRa signal and transmits it wirelessly to the
+receiver. At the receiver side, the LoRa signal is de-
+modulated back into the original data payload, which
+is then decrypted using the start and end byte to ob-
+tain the original message.
+8
+
+--- PAGE 9 ---
+In summary, the LoraE32 module enables reliable
+and secure wireless communication between the host
+device and the module, allowing for efficient transmis-
+sion of data over long distances with low power con-
+sumption. The team’s previous struggles with radio
+transmission were resolved with the adoption of this
+module, which made it possible to achieve their de-
+sired range and rate of transmission.
+The functionality of the LoRa module is shown in the
+following video.
+3.5. Radio transmission study
+3.5.1. LoRa parameters
+Radio transmission is a delicate point because of the
+signal range. To fully achieve the optimal configuration
+it is important to understand the relationship between
+the spreading factor, bandwidth, coding rate, and bit
+rate in LoRa. Spreading factor (SF) refers to the num-
+ber of chips per symbol transmitted in a LoRa signal.
+It determines the signal’s resistance to noise and in-
+terference, which affects the range and data rate. The
+higher the spreading factor, the more resilient the sig-
+nal is to noise and interference, but the lower the data
+rate. The formula for calculating the bit rate (BR) in
+LoRa based on the spreading factor is:
+Rb = SF BW
+2sF (11)
+Where BW is the bandwidth, and SF is the spread-
+ing factor. For this parameter we found that the op-
+timal configuration is the default one. Owing to the
+fact that changing this parameter becomes a power of
+two change, a minimal increase becomes a consider-
+able increase. Bandwidth (BW) refers to the range
+of frequencies used to transmit data. The larger the
+bandwidth, the higher the data rate, but also the more
+susceptible the signal is to noise and interference. For
+that one, we configure our LoRa with a 499-frequency
+bandwidth. Coding rate (CR) refers to the ratio of
+the number of bits transmitted to the total number of
+bits in the transmitted signal. The higher the coding
+rate, the more resilient the signal is to noise and inter-
+ference, but the lower the data rate. The formula for
+calculating the bit rate based on the coding rate is:
+Rb = SF
+4
+4+CR
+2sF
+BW
+(12)
+3.5.2. LoRa performance
+There are several values that can be measured to deter-
+mine the performance of a LoRa communication sys-
+tem. These include:
+1. Signal strength (RSSI): This is a measure of
+the power level of the received signal. It indi-
+cates the strength of the signal at the receiver’s
+antenna and can be used to estimate the link
+quality.
+2. Signal-to-noise ratio (SNR) : This is the ra-
+tio of the signal power to the noise power in a
+received signal. It indicates the quality of the
+received signal and the level of interference or
+noise present in the communication channel
+3. Bit error rate (BER) : This is a measure of
+the number of bit errors that occur during data
+transmission. It indicates the quality of the trans-
+mitted signal and the level of interference or noise
+in the communication channel.
+4. Data rate : This is the rate at which data is
+transmitted over the communication channel. It
+depends on the spreading factor, bandwidth, and
+coding rate used in the LoRa modulation.
+5. Range: This is the maximum distance over which
+a LoRa signal can be transmitted and received
+reliably. It depends on the power level, spreading
+factor, and other factors such as terrain, obsta-
+cles, and interference.
+6. Latency: This is the time delay between when
+a packet is transmitted and when it is received
+at the destination. It depends on the data rate,
+spreading factor, and other factors such as the
+number of nodes in the network and the level of
+congestion.
+By measuring these values, it is possible to evaluate
+the performance of a LoRa communication system and
+identify areas for optimization and improvement. With
+the parameters mentioned in the subsection above, the
+SX1278 (Ra-02) LoRa and a 20 char string length,
+transmission at a RSSI of -70 dB is obtained, a very
+low bit error rate as well as a low latency and a 150 ms
+data rate at a 150 m range in a city environment, in-
+cluding cars, people and trees in between the receiver
+and the transmitter.
+3.5.3. Ground Base Antenna and Tracker
+In order to transmit data effectively, a YAGI Antenna
+was incorporated in the Ground Base. This allows
+communication up to 1.5 km away.
+Furthermore, in order to orientate the antenna fol-
+lowing MIDAS’ trajectory, a servo-driven gimbal was
+constructed. It consists of two servos, a big one on
+the bottom and a 9g one on the top that allow the an-
+tenna to aim in every possible direction. The servos,
+programmed with arduino, receive the necessary data
+through the YAGI antenna itself. This allows real time
+adjustment of the aiming position to track the satellite
+in sync.
+3.5.4. Transmission protocol
+The schematic on Figure 14 includes all the data com-
+munications that the sensor data is going through the
+descent.
+Figure 14: Communications diagram
+3.5.5. Ground Base Graphical User Interface
+Numbers by themselves don’t give much information,
+and they might become a bit tricky to interpretate.
+9
+
+--- PAGE 10 ---
+That’s why a Graphical User Interface has been pro-
+grammed. The development environment chosen has
+been Qt Designer. Qt Designer is a graphical user in-
+terface (GUI) design tool used to create forms and win-
+dows for Qt-based applications. It allows developers to
+design and lay out user interfaces using drag-and-drop
+widgets and layouts.
+The GUI that has been created prioritzes the inter-
+activity with the user. On account of that, several
+stylesheets that visually indicate MIDAS’s flight state
+have been designed. This short presentation showcases
+the different GUI style templates.
+Figure 15: Ground base visualization
+At the same time, an app that allows orientating
+MIDAS in three dimensions has been created. This is
+particularly useful to check how stable its descent is.
+A PyQt application and main window are opened,
+with a GLViewWidget added as the central widget. To
+display a 3D cylinder object, the MeshData class from
+the pyqtgraph.opengl library is used. A GLMeshItem
+is then created and added to the view.
+To enable dynamic rotation of the cylinder, a func-
+tion called ”update” is defined. This function gener-
+ates random Euler angles every 50ms using a timer and
+updates the rotation of the cylinder accordingly. The
+rotation matrix is created using Pyrr and set as the
+transformation matrix for the cylinder object, result-
+ing in a smoothly rotating 3D object.
+Furthermore, in order to track the trajectory of MI-
+DAS during ascent and subsequent descent, it has been
+decided to create a software that locates the position
+of the CanSat using the GPS coordinates and draws
+the path taken in real-time on a map. This function is
+developed with Folium.
+As seen in 15, both the 3D cylinder application and
+the GPS tracking system have been incorporated onto
+the Ground Base Graphical User Interface in order to
+be able to control the satellite’s stability and trajectory
+while checking the other data received. This brief video
+provides a visual demonstration of the GUI interface
+showcasing the data gathered, the IMU application and
+the GPS tracker (on ground).
+3.6. Software design
+One of the key aspects to highlight is MIDAS’ program-
+ming. The software of the device is a fundamental part
+of its functionality and ensures the collection and anal-
+ysis of data. Developing software for a pico satellite
+is a complex task that involves a series of challenges,
+such as optimizing resources, managing communica-
+tions, and ensuring system reliability.
+This section will detail how the pico satellite pro-
+gram has been developed in different stages: sensor
+configuration, rocket launch, descent, and search. Each
+of these stages involves a series of specific tasks and dif-
+ferent requirements, and it is necessary to develop soft-
+ware for each one of them. Additionally, as the launch
+progresses, the pico satellite changes status and it is
+necessary to adapt the program to new circumstances.
+One of the most effective strategies for developing a
+program for a gadget like this is to do it in blocks.
+This involves dividing the software into different mod-
+ules, each with a specific function, so that each block
+can be developed, tested, and modified independently.
+This methodology allows detecting and solving errors
+more easily and quickly, as well as facilitating the task
+of integrating the different blocks of the program into a
+single system. In Figure 16 the MIDAS’ main software
+flow chart is described.
+Figure 16: MIDAS’ main software flow chart
+When the program is initialized, the sensor con-
+figuration (see Figure17(a)) begins. To obtain reliable
+data, it is essential to subject them to thorough cali-
+bration. For instance, the BME280, responsible for col-
+lecting altitude, pressure, and temperature, takes 500
+calibration measurements before being ready, while the
+GPS GT-U7 requires a 40 second cold start in order
+to detect the necessary satellites for triangulation. At
+the end of this initialization, a loop starts where data is
+collected and concatenated to form a DataString that
+can be transmitted via LoRa to the YAGI Antenna on
+the Ground Base (see Figure 17(b))
+10
+
+--- PAGE 11 ---
+(a) Set up
+ (b) Collection
+Figure 17: MIDAS’ flowcharts
+An important challenge when facing programming
+is program efficiency. After extensive research on the
+internet, the loop time has been reduced to around 400
+ms. This brief video showcases an example of the sen-
+sor’s performance and data transmission via the LoRa
+module.
+4. Results
+The past 20th of April, after extensive months of ded-
+icated work, the team launched MIDAS using Cosmic
+Research’s rocket . The rocket reached apogee and ef-
+fectively released the CanSats within it, as depicted
+in the attached video. This successful deployment al-
+lowed the team to capture the necessary data and val-
+idate the picosatellite’s functionality. This section in-
+tends to evaluate the findings and anaylse the data
+trasnmitted and processed by MIDAS on the day of
+the event.
+4.1. Structural design and aerodynamics
+Both the 3D design and the parachute functioned cor-
+rectly during the flight, maintaining the picosatellite’s
+descent at terminal speed and ensuring the sensors’
+and components’ protection throughout the descent
+and beyond.
+4.1.1. Electronics
+In spite of the calibration issues experienced by spe-
+cific sensors(BNO055 and GPS), it is noteworthy that
+the SD card and BME280 performed flawlessly, allow-
+ing the caption of relevant data for undergoing the pi-
+cosatellite’s missions. Furthermore, the LED, buzzer,
+switch, and the alimentation system also operated ef-
+fectively throughout the flight, contributing to the over-
+all success of the project.
+4.1.2. Data transmission
+The LoRa module successfully initialized, and during
+the early stages of the flight, certain packets were trans-
+mitted and recieved. In subsection ?? in the Appendix,
+the recieved data is shown.
+However, the team later noticed that the radio power
+was below the established stable threshold, causing dif-
+ficulties in the reception of data. Despite not being re-
+cieved, the packets were stored on the SD card and still
+transmitted, maintaining a medium rate of 183,39 mil-
+liseconds. The accompanying graph (Figure ??) pro-
+vides a clear illustration of these findings.
+Figure 18: Rate of data transmission
+4.2. Data analysis
+4.2.1. Primary Mission
+The following graphs illustrate the variations in Tem-
+perature, Relative Humidity, Altitude, and Pressure
+throughout the 87-second flight, captured by the BME280
+sensor.
+(a) Temperature
+ (b) Altitude
+(c) Humidity
+ (d) Pressure
+Figure 19: BME280 Data
+It’s noteworthy to highlight certain significant find-
+ings from the collected data.
+Firstly, the data reveals an inverse correlation be-
+tween pressure and altitude: as altitude increases, pres-
+sure decreases. This relationship can be mathemati-
+cally defined as f(x) ∝ f(x)−1, where altitude is rep-
+resented by f(x) and pressure by f(x)−1.
+Similarly, the data also evidences an inverse rela-
+tionship between humidity and temperature. Thus,
+their relationship can also be described asf(x) ∝ f(x)−1,
+with temperature denoted by f(x) and humidity by
+f(x)−1.
+Upon reviewing the gathered data, the team aimed
+to evaluate the sensor’s effectiveness. To this end, the
+11
+
+--- PAGE 12 ---
+real average data collected by MeteoCat [5] between
+13:00 and 13:30 (the launch time of the rocket) and the
+data obtained by MIDAS during the landing moments
+of its flight were contrasted.
+Based on this comparison, calculations suggest an
+error margin of approximately 2.115 % in the BME
+measurements.
+The altitude graph also holds significant implica-
+tions. By deriving this data, we can determine the
+descent’s vertical velocity, which can conclusively val-
+idate the effectiveness of the parachute, as the results
+indicate a relatively constant descent rate throughout.
+Figure 20: Vertical Velocity
+Furthermore, by further analyzing the velocity graph,
+we can determine the MIDAS’s acceleration, as de-
+picted below.
+Figure 21: Vertical Acceleration
+Exploring the relationship between altitude, ve-
+locity, and acceleration provides valuable insights, as
+shown in the accompanying graph.
+Figure 22: Vertical acceleration
+4.2.2. Secondary Mission
+After exposing the Petri dish to air during the MI-
+DAS’ descent, it was transferred to a dark environ-
+ment with a stable, warm temperature, in order to keep
+the samples uncontamined. Within 24 hours, the first
+colonies began to emerge, totaling 97 in number. By
+substituting the average velocity and flight time values
+into Equations 1, we calculated that there were ap-
+proximately 231 colony-forming units (CFUs) per cu-
+bic meter of air. To clarify, this implies that on the
+day MIDAS was launched, approximately 231 bacteria
+or fungal spores were suspended in every 1000 liters
+of air. Upon closer examination of the Petri dish, it
+was noted that only one colony was fungal, whereas
+previous ground-level tests had shown a comparatively
+higher number of fungal colonies. This discrepancy
+may be attributed to differing environmental condi-
+tions. This underscores the team’s plans to deploy MI-
+DAS in various regions of Catalonia with diverse envi-
+ronmental conditions to determine whether the results
+vary due to the conditions the BME280 measures.
+Following the successful launch and the positive
+outcomes of the bioaerosol sampling, it was concluded
+that MIDAS effectively fulfills its intended purpose,
+providing versatile, accurate, and valuable information
+on air quality. Collecting samples from such high al-
+titudes using a simple medium like a Petri dish can
+enhance the availability of air quality data, facilitating
+a deeper understanding and management of issues such
+as uncontrolled industrial bioaerosol emissions. More-
+over, it offers insights into bacterial outbreaks, includ-
+ing changes in density and dispersion of bacterial or
+fungal diseases that pose risks to both humans and the
+environment.
+5. Budget
+The following Table 6 shows a detailed list of the bud-
+get required to develop the MIDAS.
+Component (link) Price
+BME280 11,99€
+IMU BNO-055 42,79€
+Buzzer 7,59€
+R TC clock 11,99€
+GPS (GT -U7 17,99€
+LoRa 433T30D 10,19€
+LoRa Antenna 10,99€
+LoRa Antenna - USB for configuration 9,35€
+Micro-SD module 11,99€
+Micro-SD 5,05€
+LED 8,49€
+Switch 9,99€
+LiPo 3.7V 2000mA (x4) 45,28€
+Raspberry Pi-Pico 20,99€
+5V V oltage regulator 6,29€
+Parachute F abric 8,70€
+Petri dish 12,99€
+PCB 41,20€
+3D design (provided by Artillery) 0€
+TOT AL: 293,85 €
+Table 6: MIDAS Budget
+6. Communications
+6.1. Sponsors
+In order to carry out the development and construction
+of MIDAS, it has been necessary to contact businesses
+willing to sponsor and invest in the project. The team
+has been able to establish fruitful collaborations with
+several technology-related companies.
+12
+
+--- PAGE 13 ---
+In exchange for the aid and resources the sponsors
+have provided, Forat Engineering has taken various ac-
+tions to advertise them: appearance of their logos on
+presentations, promotion on social media and adver-
+tising on our website. The companies detailed below
+offered forms of assistance without which it would have
+been impossible to make successful advances on the
+project, and for which we are very grateful.
+• HP: Stamping of t-shirts
+• Artillery: Loan of FDM printers
+• Solid Works: Access License for SolidWorks De-
+sign Application
+• Granvia BC: Loan of a workspace and economi-
+cal contribution.
+• Ercros: Economical contribution.
+• Open Labs: Structural design suggestions and
+ideas for additional implementations.
+6.2. Social media
+Twitter and Instagram accounts were created to show-
+case the project and have gained over 453 followers for
+Forat Engineering. Figure 23 showcases the Instagram
+and Twitter of the project.
+(a) Instagram
+ (b) Twitter
+Figure 23: Social media screenshots
+The following Figure 24 presents the increase in
+popularity of our Instagram on account of the posts
+and stories that have been shared.
+(a) Accounts
+reached
+(b) Popularity of
+different content
+Figure 24: Social media screenshots
+Another way of showing the project to the world
+was on the regional launch day, the 20 th of April. The
+team conducted a live stream on YouTube, offering
+viewers a firsthand look at our final preparations and
+reactions upon launch.
+A website was also designed to give the company
+a more serious look and an interface with information
+about the CanSat. It includes details about the com-
+pany and the satellite, MIDAS, as well as some contact
+information.
+Once the competition comes to an end, the team is
+eager to share their work and plans on the website by
+creating educational videos about MIDAS for young
+engineers and scientists.
+Furthermore, it is intended to organize several talks at
+different schools to present the CanSat and inspire stu-
+dents to engage in extracurricular engineering projects.
+7. Conclusion
+In conclusion, the MIDAS’ development process has
+been exceptionally successful, thanks to the use of the
+loops process in the design of all its elements. Although
+the satellite’s basis and components are working cor-
+rectly, there certainly still is room for improvement and
+adding of extra features. The team, constituted by
+extremely motivated and hard-working students, will
+continue to carry out extensive work during the fol-
+lowing months in order to perfect the satellite’s design.
+Forat Engineering ’s goal was to not only build a
+fully operational satellite, but also to contribute to a
+sustainable development and have a real environmental
+impact. In this regard, the data gathered has proven
+to be undoubtedly promising and can lead to the im-
+plementation of regulation policies which will certainly
+improve citizen’s health and well-being.
+8. Appendix
+8.1. Recieved packets on launch day
+¡F;3274632;18003;ASCEND;44.820;96936.594;60.8;13.900;!
+¡F;3274814;18004;ASCEND;44.810;96834.164;69.7;13.840;!
+¡F;3274994;18005;ASCEND;44.810;96728.078;78.9;13.805;!
+¡F;3275185;18006;ASCEND;44.810;96618.578;88.4;13.888;!
+References
+1M. Cyprowski, A. Stobnicka-Kupiec, A.  Lawniczek-
+Wa lczyk, A. Bakal-Kijek, M. Go lofit-Szymczak,
+and R. L. G´ orny,≪Anaerobic bacteria in wastew-
+ater treatment plant≫, International Archives of
+Occupational and Environmental Health91, 571–
+579 (2018).
+2B. H. Ewing E. G. and Knacke, Recovery sys-
+tems: parachutes 101, Utah State University and
+NASA Langley Research Center, http://mae-
+nas.eng.usu.edu/MAE_6530_Web/New_Course/
+launch_design/Section3.5.pdf.
+3J. Fr¨ ohlich-Nowoisky, C. J. Kampf, B. Weber,
+J. A. Huffman, C. P¨ ohlker, M. O. Andreae, N.
+Lang-Yona, S. M. Burrows, S. S. Gunthe, W. El-
+bert, et al., ≪Bioaerosols in the earth system: cli-
+mate, health, and ecosystem interactions ≫, At-
+mospheric Research 182, 346–376 (2016).
+13
+
+--- PAGE 14 ---
+4iAgua, La depuraci´ on en espa˜ na, October 16, 2018,
+2018.
+5Meteo.cat, https://www.meteo.cat/observacions/
+xema / dades ? codi = X3 & dia = 2024 - 04 - 20T00 :
+00Z (visited on 04/23/2024).
+6Naciones Unidas, Objetivos de desarrollo sostenible,
+(s/f) https://sdgs.un.org/es/goals.
+7C. M. O’Gorman and H. T. Fuller, ≪Prevalence
+of culturable airborne spores of selected aller-
+genic and pathogenic fungi in outdoor air ≫, At-
+mospheric Environment 42, 4355–4368 (2008).
+8Spherical parachute patterns, http://scottbryce.
+com/parachute/spherical_parachute.html.
+9I. Viani, M. E. Colucci, M. Pergreffi, D. Rossi,
+L. Veronesi, A. Bizzarro, E. Capobianco, P. Af-
+fanni, R. Zoni, E. Saccani, et al., ≪Passive air
+sampling: the use of the index of microbial air
+contamination≫, Acta Bio Medica: Atenei Par-
+mensis 91, 92 (2020).
+10W. Xie, Y. Li, W. Bai, J. Hou, T. Ma, X. Zeng,
+L. Zhang, and T. An, ≪The source and transport
+of bioaerosols in the air: a review ≫, Frontiers of
+Environmental Science & Engineering 15, 1–19
+(2021).
+Figure 25: Sponsors of the project
+14
