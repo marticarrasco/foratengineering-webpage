@@ -232,51 +232,55 @@ export default function Home() {
               </div>
             </article>
             <div className="project-rows">
-              <a href="/projectes/spira">
+              <a href="/projectes/spira2026">
                 <span className="row-category">SPIRA. · 2026</span>
                 <div>
                   <h3>Investigar la resistència als antibiòtics</h3>
                   <p>
-                    Recollir bioaerosols a diferents altures per estudiar-ne els
-                    microorganismes i la salut.
+                    Els bacteris resistents també volen? SPIRA. recull
+                    bioaerosols a diferents altures per investigar si l’aire els
+                    pot transportar i com hi responen els microorganismes.
                   </p>
                 </div>
                 <ArrowUpRight size={20} />
               </a>
-              <a href="/projectes/midas#midas2025">
+              <a href="/projectes/midas2025">
                 <span className="row-category">MIDAS MK3 · 2025</span>
                 <div>
                   <h3>Detectar riscos ambientals des de l’aire</h3>
                   <p>
-                    Analitzar imatges del terreny per identificar indicis
-                    d’incendis i aridesa.
+                    Quan el foc corre, cada hectàrea compta: amb MIDAS MK3 vam
+                    explorar com detectar senyals d’incendi i aridesa des de
+                    l’aire.
                   </p>
                 </div>
                 <ArrowUpRight size={20} />
               </a>
-              <a href="/projectes/midas#midas2024">
+              <a href="/projectes/midas2024">
                 <span className="row-category">MIDAS MKII · 2024</span>
                 <div>
                   <h3>Recollir bioaerosols en vol</h3>
                   <p>
-                    Una placa de Petri va recollir una mostra; després de la
-                    incubació, hi vam observar 97 colònies.
+                    L’aire també pot ser una alerta: amb MIDAS MKII vam capturar
+                    bioaerosols en vol per estudiar quan poden afectar la salut
+                    i anticipar riscos respiratoris.
                   </p>
                 </div>
                 <ArrowUpRight size={20} />
               </a>
-              <a href="/projectes/midas/2023">
+              <a href="/projectes/midas2023">
                 <span className="row-category">MIDAS MKI · 2023</span>
                 <div>
                   <h3>Mesurar l’atmosfera i estudiar gasos</h3>
                   <p>
-                    Temperatura, pressió, humitat i una proposta per explorar
-                    gasos contaminants.
+                    Els purins no només contaminen el sòl: el nitrogen pot
+                    acabar a l’aigua i a l’aire. Amb MIDAS MKI volíem mesurar
+                    els gasos i cartografiar-ne la dispersió.
                   </p>
                 </div>
                 <ArrowUpRight size={20} />
               </a>
-              <a href="/projectes#cosmic">
+              <a href="/projectes/cubesat">
                 <span className="row-category">CubeSat · 2024</span>
                 <div>
                   <h3>Una càrrega útil per al coet LUCID</h3>
