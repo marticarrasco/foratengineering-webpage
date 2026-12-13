@@ -48,15 +48,6 @@ export default defineConfig(async () => {
       : undefined,
   };
 
-  if (process.env.NITRO_PRESET === 'vercel') {
-    const { nitro } = await import('nitro/vite');
-
-    return {
-      ...commonConfig,
-      plugins: [vinext(), sites(), nitro()],
-    };
-  }
-
   // Wrangler snapshots its log path while the Cloudflare plugin is imported.
   const { cloudflare } = await import('@cloudflare/vite-plugin');
 
